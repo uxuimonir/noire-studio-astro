@@ -1,0 +1,34 @@
+---
+// Gallery Plate. Project gallery image with a caption.
+import Img from "./Img.astro";
+interface Props {
+  image: string;
+  alt: string;
+  caption: string;
+}
+const { image, alt, caption } = Astro.props;
+---
+<figure class="plate">
+  <div class="media zoom plate__img"><Img file={image} alt={alt} /></div>
+  <figcaption class="ts-body-small">{caption}</figcaption>
+</figure>
+
+<style>
+  .plate {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .plate__img {
+    height: 440px;
+  }
+  .plate__img:hover :global(img) {
+    transform: scale(1.01);
+  }
+  @media (max-width: 767.98px) {
+    .plate__img {
+      height: 300px;
+    }
+  }
+</style>

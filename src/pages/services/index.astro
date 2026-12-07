@@ -1,0 +1,115 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import ServiceDetailRow from "@/components/ui/ServiceDetailRow.astro";
+import FAQItem from "@/components/ui/FAQItem.astro";
+import ProcessSection from "@/components/sections/ProcessSection.astro";
+
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const faqs = (await getCollection("faqs")).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout
+  title="Services | Noiré"
+  description="Identity, exhibition, editorial, spatial, digital and art direction: six disciplines, one way of working."
+  image="tFaOKKsaxgLyeByPpETyrSfXCyI.jpg"
+>
+  <PageHero
+    image="C53um36iJ7PjGw4XnX2riYti3c.jpg"
+    title={"Six disciplines,\none way of working."}
+    lede="Most projects combine two or three of these. Every one of them starts with the material and ends in production."
+  />
+
+  <section class="detail" aria-label="Disciplines in detail">
+    <div class="detail__stack" data-anim style="--anim-delay:.08s">
+      {
+        services.map((s, i) => (
+          <ServiceDetailRow
+            number={s.data.number}
+            title={s.data.title}
+            summary={s.data.summary}
+            price={s.data.price}
+            image={s.data.image}
+            href={`/services/${s.id}`}
+            imageLeft={i % 2 === 1}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <ProcessSection withIntro pad="services" />
+
+  <section class="faq" aria-label="Frequently asked questions">
+    <div class="faq__w" data-anim style="--anim-delay:.08s">
+      <div class="faq__head">
+        <p class="ts-label-ink">Questions</p>
+        <h2 class="ts-heading-h1">Before you write to us</h2>
+      </div>
+      <div class="faq__list">
+        {faqs.map((f) => <FAQItem question={f.data.question} answer={f.data.answer} id={f.id} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .detail {
+    padding: 24px 64px 80px;
+    background: var(--bg-page);
+  }
+  .detail__stack {
+    display: flex;
+    flex-direction: column;
+  }
+  .faq {
+    display: flex;
+    justify-content: center;
+    padding: 80px 48px;
+    overflow: clip;
+  }
+  .faq__w {
+    display: flex;
+    gap: 96px;
+    width: 100%;
+    max-width: 1312px;
+  }
+  .faq__head {
+    width: 340px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .faq__list {
+    flex: 1 1 0;
+    min-width: 0;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  @media (max-width: 1439.98px) {
+    .detail {
+      padding: 0 40px 40px;
+    }
+    .faq {
+      padding: 60px 32px 88px;
+    }
+    .faq__w {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .faq__head {
+      width: 100%;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .detail {
+      padding: 0 20px 56px;
+    }
+    .faq {
+      padding: 56px 16px;
+    }
+    .faq__w {
+      gap: 28px;
+    }
+  }
+</style>

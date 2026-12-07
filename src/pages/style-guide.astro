@@ -1,0 +1,225 @@
+---
+// Style Guide: every color token, text style, layout rule, motion rule and guideline used by the site.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import GuideHeader from "@/components/sections/GuideHeader.astro";
+import GuideSection from "@/components/sections/GuideSection.astro";
+import GuideRows from "@/components/sections/GuideRows.astro";
+import { designTokens } from "@/data/design-tokens";
+
+const groups = ["Background", "Text", "Line", "Overlay", "Gray", "Accent"].map((g) => ({
+  name: g,
+  colors: designTokens.colors.filter((c) => c.name.startsWith(g + "/")),
+}));
+const families = [
+  { name: "Inter Display", role: "Headings and display type. Inter at the 32 optical size.", css: "var(--font-display)", vs: '"opsz" 32' },
+  { name: "Inter", role: "Rich text, CMS headings, the footer wordmark and email.", css: "var(--font-sans)", vs: "normal" },
+  { name: "Inter Tight", role: "Body copy, labels, buttons and every small UI text.", css: "var(--font-ui)", vs: "normal" },
+];
+const sampleFor = (size: number) => (size >= 60 ? "Noiré" : size >= 30 ? "Noiré starts with the material" : "Restraint is usually described as taking things away.");
+---
+<BaseLayout title="Style Guide | Noiré" description="Colors, type, layout, motion and accessibility rules for the Noiré site." noindex showContact={false} showFloatingCta={false}>
+  <GuideHeader
+    eyebrow="Style guide"
+    title="Noiré style guide"
+    lede="The single reference for colors, type, spacing and rules used across every page. Build new work from these tokens and text styles. Do not introduce new values."
+  />
+
+  <GuideSection num="01" title="Colors" desc="Color tokens only. Never type a raw value into a component. Every swatch below is the live CSS variable, so changing a token in tokens.css changes the whole site." id="colors">
+    {
+      groups.map((g) => (
+        <div class="sg-group">
+          <p class="ts-label-ink">{g.name}</p>
+          <div class="sg-swatches">
+            {g.colors.map((c) => (
+              <div class="sg-swatch">
+                <div class="sg-chip" style={`background:var(--${c.var})`}></div>
+                <p class="ts-body-small-ink">{c.name}</p>
+                <p class="ts-body-small">
+                  <code>--{c.var}</code>
+                </p>
+                <p class="ts-body-small">{c.value}</p>
+                <p class="ts-body-small">{c.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </GuideSection>
+
+  <GuideSection num="02" title="Typography" desc="Three families from one superfamily. Text styles carry their own Desktop, Tablet and Phone sizes; use the class, never a raw font size." id="type">
+    <div class="sg-families">
+      {
+        families.map((f) => (
+          <div class="sg-family">
+            <p class="sg-family__aa" style={`font-family:${f.css};font-variation-settings:${f.vs}`}>Aa</p>
+            <p class="ts-body-small-ink">{f.name}</p>
+            <p class="ts-body-small">{f.role}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="sg-styles">
+      {
+        designTokens.textStyles.map((t) => (
+          <div class="sg-style">
+            <div class="sg-style__meta">
+              <p class="ts-body-small-ink">{t.name}</p>
+              <p class="ts-body-small">
+                <code>.{t.cls}</code>
+              </p>
+              <p class="ts-body-small">
+                {t.font} {t.weight} · {t.sizes[0] === t.sizes[2] ? `${t.sizes[0]}px` : `${t.sizes[0]} / ${t.sizes[1]} / ${t.sizes[2]}px`} · {t.lineHeight} · {t.letterSpacing}
+                {t.uppercase ? " · uppercase" : ""}
+              </p>
+            </div>
+            <p class:list={[t.cls, "sg-style__sample", { "sg-style__sample--dark": t.color === "text-white" || t.color === "text-muted-inverse" }]}>{sampleFor(t.sizes[0])}</p>
+          </div>
+        ))
+      }
+    </div>
+  </GuideSection>
+
+  <GuideSection num="03" title="Layout and spacing" desc="Everything sits on a 1px hairline grid. Corners are square. Spacing is a short list; pick the nearest value, never invent one." id="layout">
+    <GuideRows
+      rows={[
+        ["Breakpoints", "Desktop 1440 and up. Tablet 768 to 1439. Phone 767 and below. Build Desktop first, then adjust Tablet and Phone with media queries."],
+        ["Page padding", "64 desktop, 32 tablet, 20 phone (the --page-x token). Sections usually end with 100 desktop and tablet, 80 phone."],
+        ["Section gap", "56 desktop, 40 tablet and phone between a section header and its content."],
+        ["Grid", "Card grids use 24 to 32 across and 40 to 56 down. Cards in a swipe row use 16."],
+        ["Hero", "Every page hero is at least the full viewport height and grows with its text."],
+        ["Lines and borders", "1px only. Line/Soft on light, Line/Dark on dark. No shadows, no rounded corners."],
+        ["Images", "Photography fills its frame with object-fit cover. Portrait cards use a tall ratio, features use a landscape ratio."],
+        ["Buttons", "Square, 22 by 40 padding, Label/Eyebrow Wide text. Primary is ink on light sections, Light is for dark sections."],
+      ]}
+    />
+  </GuideSection>
+
+  <GuideSection num="04" title="Motion" desc="Motion explains change. It is slow, quiet and never blocks reading." id="motion">
+    <GuideRows
+      rows={[
+        ["Reveal", "data-anim: content fades and rises 48px once when it enters the view. Hero content uses data-mount and plays on load."],
+        ["Text reveal", "data-text-reveal: big headings rise out of a soft blur."],
+        ["Image reveal", "data-reveal: images open with a clip from the top. The zoom class scales the photo to 1.06 on hover."],
+        ["Count up", "data-countup: stat numbers count to their value once on scroll."],
+        ["Hover", "Cards lift 8px. Links shift their arrow. Rows change color. Nothing bounces."],
+        ["Sliders", "Swipe or use the arrows. Counter shows 01 / 06. No progress line, no autoplay."],
+        ["Reduced motion", "If the visitor asks for less motion, every animation is off and content shows at once."],
+      ]}
+    />
+  </GuideSection>
+
+  <GuideSection num="05" title="Accessibility" desc="Built in, not added later. Check every new section against this list." id="a11y">
+    <GuideRows
+      rows={[
+        ["Headings", "One H1 per page. H2 for sections, H3 for items. Never skip a level."],
+        ["Landmarks", "Header, nav, main and footer are real elements. Every section has an aria-label. A skip link jumps to the content."],
+        ["Images", "Photos get alt text that says what is shown. Decorative images use an empty alt."],
+        ["Links and buttons", "Names say where they go. Icon only buttons have an aria-label. External links say they open a new tab."],
+        ["Keyboard", "Everything works with Tab, Enter and Space. The focus ring is always visible. Sliders also answer the arrow keys."],
+        ["Contrast", "Body text on Page is 6:1 or better. Ink on Page is above 18:1. On dark sections use Text/On Dark."],
+        ["Forms", "Every field has a visible label and a name. The status line is announced to screen readers."],
+      ]}
+    />
+  </GuideSection>
+
+  <GuideSection num="06" title="Design guidelines" desc="Short rules that keep the studio look when new pages are added." id="rules">
+    <GuideRows
+      rows={[
+        ["Do", "Use tokens and text style classes only. Use the components in src/components for every card, button and link. Leave space."],
+        ["Do", "Build Desktop first, then Tablet and Phone. Test swipe rows on a real phone."],
+        ["Do", "Write short, plain copy in sentence case. One job per text."],
+        ["Do not", "No new colors, fonts or sizes. No shadows, rounded corners, gradients or stock icons."],
+        ["Do not", "No hard coded cards. Add an entry in src/content instead. No fixed heights on text containers."],
+        ["Do not", "No dash characters in copy. No autoplay, no looping motion, no progress lines."],
+      ]}
+    />
+  </GuideSection>
+</BaseLayout>
+
+<style>
+  .sg-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .sg-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  .sg-swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sg-chip {
+    height: 88px;
+    margin-bottom: 10px;
+    border: 1px solid var(--line-soft);
+    background-image: none;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+  }
+  .sg-families {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .sg-family {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 28px;
+    background: var(--bg-surface);
+  }
+  .sg-family__aa {
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 12px;
+  }
+  .sg-styles {
+    display: flex;
+    flex-direction: column;
+  }
+  .sg-style {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .sg-style__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sg-style__sample {
+    overflow-wrap: anywhere;
+  }
+  .sg-style__sample--dark {
+    background: var(--bg-dark);
+    padding: 16px 20px;
+  }
+  @media (max-width: 1439.98px) {
+    .sg-swatches {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767.98px) {
+    .sg-swatches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sg-families {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sg-style {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+</style>

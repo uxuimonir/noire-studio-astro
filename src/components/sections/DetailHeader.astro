@@ -1,0 +1,93 @@
+---
+// Header for project and journal detail pages: cover photo, eyebrow, title, intro, optional byline.
+import Img from "@/components/ui/Img.astro";
+interface Props {
+  image: string;
+  eyebrow: string;
+  meta: string;
+  title: string;
+  intro: string;
+  introMax?: string;
+  wrapMax?: string;
+  byline?: { author: string; date: string };
+}
+const { image, eyebrow, meta, title, intro, introMax = "760px", wrapMax = "1000px", byline } = Astro.props;
+---
+<section class="dhead" aria-label="Header">
+  <Img file={image} loading="eager" fetchpriority="high" />
+  <div class="dhead__scrim" aria-hidden="true"></div>
+  <div class="dhead__w" style={`max-width:${wrapMax};--anim-delay:.65s`} data-anim data-mount>
+    <div class="dhead__eyebrow">
+      <p class="ts-label-inverse c-text-white">{eyebrow}</p>
+      <p class="ts-label-inverse-muted c-text-white">{meta}</p>
+    </div>
+    <h1 class="ts-heading-display-l-inverse c-text-white dhead__title" data-text-reveal data-mount>{title}</h1>
+    <p class="ts-body-base-inverse-muted c-text-white" style={`max-width:${introMax}`}>{intro}</p>
+    {
+      byline && (
+        <div class="dhead__byline">
+          <p class="ts-body-base-inverse c-text-white">{byline.author}</p>
+          <p class="ts-body-base-inverse-muted c-text-white" aria-hidden="true">·</p>
+          <p class="ts-body-base-inverse-muted c-text-white">{byline.date}</p>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .dhead {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 640px;
+    padding: 120px 64px 64px;
+    overflow: clip;
+    background: var(--bg-dark);
+  }
+  .dhead > :global(img) {
+    z-index: -2;
+  }
+  .dhead__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--overlay-dark-40);
+  }
+  .dhead__w {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+  }
+  .dhead__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .dhead__title {
+    text-align: left;
+  }
+  .dhead__byline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-on-dark-25);
+  }
+  @media (max-width: 1439.98px) {
+    .dhead {
+      height: 520px;
+      padding: 120px 32px 40px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .dhead {
+      height: auto;
+      min-height: 460px;
+      padding: 120px 20px 40px;
+    }
+  }
+</style>

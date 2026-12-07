@@ -1,0 +1,45 @@
+---
+// Floating "Start a project" button. Black on light sections, white on dark ones (AutoInvert).
+---
+<div class="fcta" data-floating-cta>
+  <a href="/contact" class="fcta__btn" data-variant="primary">
+    <span class="ts-label-eyebrow-wide">Start a project</span>
+  </a>
+</div>
+
+<style>
+  .fcta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    z-index: 9;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .fcta__btn {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 22px 40px;
+    background: var(--text-ink);
+    color: var(--bg-page);
+    transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease), opacity 0.35s var(--ease);
+  }
+  .fcta__btn span {
+    color: inherit;
+  }
+  .fcta__btn[data-variant="light"] {
+    background: var(--bg-page);
+    color: var(--text-ink);
+  }
+  .fcta__btn:hover {
+    transform: translateY(-2px);
+  }
+  .fcta.is-hidden .fcta__btn {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import DetailHeader from "@/components/sections/DetailHeader.astro";
+import AuthorCard from "@/components/ui/AuthorCard.astro";
+import RelatedSection from "@/components/sections/RelatedSection.astro";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("journal")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const role = d.tags;
+const related = posts
+  .filter((x) => x.id !== post.id)
+  .slice(0, 3)
+  .map((x) => ({
+    title: x.data.title,
+    eyebrow: x.data.category,
+    meta: x.data.readingTimeLabel,
+    description: x.data.excerpt,
+    image: x.data.thumbnail,
+    href: `/journal/${x.id}`,
+  }));
+---
+<BaseLayout title={d.seoTitle} description={d.seoDescription} image={d.featuredImage}>
+  <DetailHeader
+    image={d.featuredImage}
+    eyebrow={d.category}
+    meta={d.readingTimeLabel}
+    title={d.title}
+    intro={d.excerpt}
+    byline={{ author: d.author, date: d.dateLabel }}
+  />
+
+  <article class="abody" aria-label="Article">
+    <div class="rich abody__w" data-anim style="--anim-delay:.08s">
+      <Content />
+    </div>
+  </article>
+
+  <section class="aauthor" aria-label="About the author">
+    <div class="aauthor__w" data-anim style="--anim-delay:.08s">
+      <AuthorCard name={d.author} role={role} image={d.authorImage} alt={d.authorImageAlt} />
+    </div>
+  </section>
+
+  <RelatedSection heading="More from the journal" label="Related reading" items={related} />
+</BaseLayout>
+
+<style>
+  .abody,
+  .aauthor {
+    display: flex;
+    justify-content: center;
+    padding: 96px 48px;
+  }
+  .aauthor {
+    padding-top: 0;
+    padding-bottom: 48px;
+  }
+  .abody__w,
+  .aauthor__w {
+    width: 100%;
+    max-width: 760px;
+  }
+  @media (max-width: 1439.98px) {
+    .abody {
+      padding: 72px 32px;
+    }
+    .aauthor {
+      padding: 0 32px 72px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .abody {
+      padding: 56px 16px;
+    }
+    .aauthor {
+      padding: 0 16px 56px;
+    }
+  }
+</style>

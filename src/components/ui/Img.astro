@@ -1,0 +1,23 @@
+---
+// Image from /public/images. Fills its box like a Framer image fill.
+// Pass alt="" for decorative images (they are hidden from screen readers).
+import { img } from "@/data/site";
+interface Props {
+  file: string;
+  alt?: string;
+  class?: string;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  position?: string;
+}
+const { file, alt = "", class: cls = "", loading = "lazy", fetchpriority = "auto", position = "50% 50%" } = Astro.props;
+---
+<img
+  src={img(file)}
+  alt={alt}
+  class:list={["fill-img", cls]}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  style={`object-position:${position}`}
+/>

@@ -1,0 +1,224 @@
+---
+// Testimonial slider: counter and arrows, one quote at a time, client chips, cross fading photos.
+import { getCollection } from "astro:content";
+import TestimonialCard from "@/components/ui/TestimonialCard.astro";
+import ClientCard from "@/components/ui/ClientCard.astro";
+import Img from "@/components/ui/Img.astro";
+import { testimonialPhotos } from "@/data/site";
+
+const items = (await getCollection("testimonials")).sort((a, b) => a.data.order - b.data.order);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+<section class="tst" aria-label="Testimonials" data-slider>
+  <div class="tst__grid">
+    <div class="tst__quote">
+      <div class="tst__controls">
+        <p class="tst__count">
+          <span class="tst__now" data-slide-current>01</span> / {pad(items.length)}
+        </p>
+        <div class="tst__arrows">
+          <button type="button" class="tst__arrow" aria-label="Previous testimonial" data-slide-prev>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+          </button>
+          <button type="button" class="tst__arrow" aria-label="Next testimonial" data-slide-next>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="tst__chips tst__chips--inline no-scrollbar" data-client-track>
+        {items.map((t, i) => (
+          <div class="tst__chip"><ClientCard name={t.data.company} index={i} interactive /></div>
+        ))}
+      </div>
+
+      <div class="tst__stage" role="region" aria-label="Client testimonials" aria-live="polite">
+        {items.map((t, i) => (
+          <div class:list={["tst__slide", { "is-active": i === 0 }]} data-slide={i} aria-hidden={i === 0 ? "false" : "true"}>
+            <TestimonialCard quote={t.data.quote} author={t.data.name} role={`${t.data.role}, ${t.data.company}`} />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="tst__photos media" aria-hidden="true">
+      {testimonialPhotos.map((p, j) => (
+        <div class:list={["tst__layer", { "is-on": j === 0 }]} data-layer={j}>
+          <Img file={p} />
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="tst__chips tst__chips--row">
+    {items.map((t, i) => (
+      <div class="tst__chip"><ClientCard name={t.data.company} index={i} interactive /></div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .tst {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding: 112px 64px 88px;
+    background: var(--bg-surface);
+    overflow: clip;
+  }
+  .tst__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 480px;
+  }
+  .tst__quote {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+    padding-right: 64px;
+  }
+  .tst__controls {
+    height: 64px;
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .tst__count {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8a867e;
+    padding-top: 8px;
+  }
+  .tst__now {
+    color: #0b0b0b;
+  }
+  .tst__arrows {
+    display: flex;
+    gap: 8px;
+  }
+  .tst__arrow {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    color: #0b0b0b;
+    transition: opacity 0.3s var(--ease);
+  }
+  .tst__arrow:hover {
+    opacity: 0.5;
+  }
+  .tst__stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+  .tst__slide {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateX(48px);
+    filter: blur(6px);
+    pointer-events: none;
+    transition: opacity 0.8s var(--ease), transform 1.1s var(--ease), filter 0.8s var(--ease);
+  }
+  .tst__slide.is-before {
+    transform: translateX(-48px);
+  }
+  .tst__slide.is-active {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+  }
+  .tst__photos {
+    grid-column: span 2;
+    height: 100%;
+  }
+  .tst__layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.9s ease-in-out, transform 1.4s var(--ease);
+  }
+  .tst__layer.is-on {
+    opacity: 1;
+    transform: none;
+  }
+  .tst__chips--row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .tst__chips--inline {
+    display: none;
+  }
+
+  @media (max-width: 1439.98px) {
+    .tst {
+      gap: 40px;
+      padding: 88px 32px 72px;
+    }
+    .tst__grid {
+      display: flex;
+      flex-direction: column;
+    }
+    .tst__quote {
+      gap: 32px;
+      height: auto;
+      padding: 0 0 56px;
+    }
+    .tst__chips--inline {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 16px;
+    }
+    .tst__chips--inline .tst__chip {
+      flex: none;
+      width: 200px;
+      height: 52px;
+    }
+    .tst__chips--row {
+      display: none;
+    }
+    .tst__stage {
+      flex: none;
+      height: 260px;
+    }
+    .tst__photos {
+      height: 440px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .tst {
+      gap: 36px;
+      padding: 72px 20px 64px;
+    }
+    .tst__quote {
+      padding-bottom: 40px;
+    }
+    .tst__chips--inline .tst__chip {
+      width: 170px;
+    }
+    .tst__stage {
+      height: 310px;
+    }
+    .tst__photos {
+      height: 380px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tst__slide,
+    .tst__layer {
+      transition: none;
+    }
+  }
+</style>

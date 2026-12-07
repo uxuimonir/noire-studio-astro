@@ -1,0 +1,50 @@
+---
+// Project Card (Home "Selected work", Service related work). Portrait image, title and year.
+import Img from "./Img.astro";
+interface Props {
+  title: string;
+  year: string;
+  image: string;
+  href: string;
+}
+const { title, year, image, href } = Astro.props;
+---
+<a href={href} class="pcard lift" aria-label={`${title}, ${year}`}>
+  <div class="media pcard__img"><Img file={image} /></div>
+  <div class="pcard__meta">
+    <p class="ts-heading-title-22 c-text-ink">{title}</p>
+    <p class="ts-body-tiny c-text-soft">{year}</p>
+  </div>
+</a>
+
+<style>
+  .pcard {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    background: var(--bg-page);
+  }
+  .pcard__img {
+    height: 560px;
+  }
+  .pcard__meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  @media (max-width: 1439.98px) {
+    .pcard__img {
+      height: 480px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .pcard {
+      gap: 14px;
+    }
+    .pcard__img {
+      height: 380px;
+    }
+  }
+</style>

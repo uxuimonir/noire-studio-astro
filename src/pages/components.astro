@@ -1,0 +1,180 @@
+---
+// Components: every reusable piece of the site, rendered live with real content.
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import GuideHeader from "@/components/sections/GuideHeader.astro";
+import GuideSection from "@/components/sections/GuideSection.astro";
+import GuideRows from "@/components/sections/GuideRows.astro";
+import Button from "@/components/ui/Button.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import TextLinkInk from "@/components/ui/TextLinkInk.astro";
+import FilterChip from "@/components/ui/FilterChip.astro";
+import StatCard from "@/components/ui/StatCard.astro";
+import ProjectCard from "@/components/ui/ProjectCard.astro";
+import ProjectCardWide from "@/components/ui/ProjectCardWide.astro";
+import BlogCard from "@/components/ui/BlogCard.astro";
+import JournalCardSmall from "@/components/ui/JournalCardSmall.astro";
+import JournalFeatureCard from "@/components/ui/JournalFeatureCard.astro";
+import ClientCard from "@/components/ui/ClientCard.astro";
+import TestimonialCard from "@/components/ui/TestimonialCard.astro";
+import GalleryPlate from "@/components/ui/GalleryPlate.astro";
+import AuthorCard from "@/components/ui/AuthorCard.astro";
+import ServiceRow from "@/components/ui/ServiceRow.astro";
+import ServiceDetailRow from "@/components/ui/ServiceDetailRow.astro";
+import ProcessStep from "@/components/ui/ProcessStep.astro";
+import ProcessRow from "@/components/ui/ProcessRow.astro";
+import FAQItem from "@/components/ui/FAQItem.astro";
+import DetailCell from "@/components/ui/DetailCell.astro";
+import ContactDetailRow from "@/components/ui/ContactDetailRow.astro";
+import TeamRow from "@/components/ui/TeamRow.astro";
+import FormField from "@/components/ui/FormField.astro";
+import SubmitButton from "@/components/ui/SubmitButton.astro";
+
+const [project] = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const [post] = (await getCollection("journal")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const [service] = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const [quote] = (await getCollection("testimonials")).sort((a, b) => a.data.order - b.data.order);
+const [plate] = await getCollection("gallery");
+const [faq] = await getCollection("faqs");
+const p = project.data;
+const j = post.data;
+---
+<BaseLayout title="Components | Noiré" description="Every reusable component of the Noiré site, live." noindex showContact={false} showFloatingCta={false}>
+  <GuideHeader
+    eyebrow="Components"
+    title="Noiré components"
+    lede="Every reusable piece of the site, grouped like the Framer Assets panel. Use these components, never rebuild them. Edit a component once and every page follows."
+  />
+
+  <GuideSection num="01" title="Buttons and links" desc="One button, two link styles, filter chips and stat cards. Labels and links are props." id="buttons">
+    <div class="cg">
+      <div class="ci"><p class="ts-label-ink">Button / Primary</p><div class="stage"><Button label="Start a project" href="/contact" /></div></div>
+      <div class="ci"><p class="ts-label-ink">Button / Light</p><div class="stage stage--dark"><Button label="Start a project" href="/contact" variant="light" /></div></div>
+      <div class="ci"><p class="ts-label-ink">Text Link / Dark</p><div class="stage"><TextLink label="All projects" href="/work" /></div></div>
+      <div class="ci"><p class="ts-label-ink">Text Link / Light</p><div class="stage stage--dark"><TextLink label="All projects" href="/work" variant="light" /></div></div>
+      <div class="ci"><p class="ts-label-ink">Text Link Ink</p><div class="stage"><TextLinkInk label="All notes →" href="/journal" /></div></div>
+      <div class="ci"><p class="ts-label-ink">Filter Chip</p><div class="stage stage--row"><FilterChip label="All" active /><FilterChip label="Identity" /></div></div>
+      <div class="ci"><p class="ts-label-ink">Stat Card</p><div class="stage"><StatCard value="14" label="Years of practice" /></div></div>
+    </div>
+  </GuideSection>
+
+  <GuideSection num="02" title="Cards" desc="Content cards. Each one reads from a content collection, so a new entry makes a new card. Every card has Desktop, Tablet and Phone sizes." id="cards">
+    <div class="cg">
+      <div class="ci"><p class="ts-label-ink">Project Card</p><div class="stage"><ProjectCard title={p.title} year={p.year} image={p.thumbnail} href={`/work/${project.id}`} /></div></div>
+      <div class="ci ci--wide"><p class="ts-label-ink">Project Card Wide</p><div class="stage"><ProjectCardWide title={p.title} category={p.category} year={p.year} description={p.summary} image={p.cover} href={`/work/${project.id}`} headingTag="h3" /></div></div>
+      <div class="ci"><p class="ts-label-ink">Blog Card</p><div class="stage"><BlogCard title={j.title} eyebrow={j.category} meta={j.readingTimeLabel} description={j.excerpt} image={j.thumbnail} href={`/journal/${post.id}`} /></div></div>
+      <div class="ci"><p class="ts-label-ink">Journal Card Small</p><div class="stage"><JournalCardSmall title={j.title} category={j.category} date={j.dateLabel} image={j.thumbnail} href={`/journal/${post.id}`} /></div></div>
+      <div class="ci ci--full"><p class="ts-label-ink">Journal Feature Card</p><div class="stage"><JournalFeatureCard title={j.title} category={j.category} excerpt={j.excerpt} author={j.author} date={j.dateLabel} image={j.featuredImage} href={`/journal/${post.id}`} /></div></div>
+      <div class="ci"><p class="ts-label-ink">Client Card</p><div class="stage"><ClientCard name={quote.data.company} /></div></div>
+      <div class="ci ci--wide"><p class="ts-label-ink">Testimonial Card</p><div class="stage"><TestimonialCard quote={quote.data.quote} author={quote.data.name} role={`${quote.data.role}, ${quote.data.company}`} /></div></div>
+      <div class="ci"><p class="ts-label-ink">Gallery Plate</p><div class="stage"><GalleryPlate image={plate.data.image} alt={plate.data.alt} caption={plate.data.caption} /></div></div>
+      <div class="ci ci--wide"><p class="ts-label-ink">Author Card</p><div class="stage"><AuthorCard name={j.author} role="Founder & Creative Director" image={j.authorImage} alt={j.authorImageAlt} /></div></div>
+    </div>
+  </GuideSection>
+
+  <GuideSection num="03" title="Rows and lists" desc="Hairline rows for services, process, questions, people and details. Same padding and 1px rule everywhere." id="rows">
+    <div class="cg cg--rows">
+      <div class="ci ci--full"><p class="ts-label-ink">Service Row (hover to open)</p><div class="stage"><ServiceRow title={service.data.title} summary={service.data.summary} price={service.data.price} image={service.data.image} href={`/services/${service.id}`} /></div></div>
+      <div class="ci ci--full"><p class="ts-label-ink">Service Detail Row</p><div class="stage"><ServiceDetailRow number={service.data.number} title={service.data.title} summary={service.data.summary} price={service.data.price} image={service.data.image} href={`/services/${service.id}`} /></div></div>
+      <div class="ci"><p class="ts-label-ink">Process Step</p><div class="stage"><ProcessStep number="01" title="Listen" text="We spend a week with your material." /></div></div>
+      <div class="ci ci--wide" data-process><p class="ts-label-ink">Process Row (Idle and Active)</p><div class="stage"><ProcessRow number="01" title="Listen" text="We spend a week with your material, archive and people before drawing anything." index={1} active /><ProcessRow number="02" title="Draft" text="Small studies on paper and in the room. We cut more than we keep." index={2} /></div></div>
+      <div class="ci ci--wide"><p class="ts-label-ink">FAQ Item</p><div class="stage"><FAQItem question={faq.data.question} answer={faq.data.answer} id="demo-faq" /></div></div>
+      <div class="ci ci--wide" data-team><p class="ts-label-ink">Team Row</p><div class="stage"><TeamRow number="01" name="Mira Solberg" position="Founder & Creative Director" index={1} active /><TeamRow number="02" name="Jonas Erde" position="Design Director" index={2} /></div></div>
+      <div class="ci"><p class="ts-label-ink">Detail Cell</p><div class="stage"><dl><DetailCell label="Client" value={p.client} /></dl></div></div>
+      <div class="ci"><p class="ts-label-ink">Contact Detail Row</p><div class="stage stage--black"><dl><ContactDetailRow label="Email" value="studio@example.com" href="mailto:studio@example.com" /></dl></div></div>
+    </div>
+  </GuideSection>
+
+  <GuideSection num="04" title="Forms" desc="Fields for the dark enquiry block. Every field has a visible label and a name." id="forms">
+    <div class="stage stage--black stage--form">
+      <FormField label="Your name" name="demo-name" placeholder="Mira Solberg" />
+      <FormField label="Email" name="demo-email" type="email" placeholder="you@studio.com" />
+      <FormField label="Project type" name="demo-type" type="select" options={["Identity", "Exhibition"]} />
+      <FormField label="About the project" name="demo-msg" type="textarea" placeholder="What are you making?" />
+      <SubmitButton label="Send enquiry" />
+    </div>
+  </GuideSection>
+
+  <GuideSection num="05" title="Site frame" desc="Live on every page through BaseLayout. Turn the Contact CTA, footer or floating button off per page with a prop." id="frame">
+    <GuideRows
+      rows={[
+        ["Nav", "src/components/layout/Nav.astro. Desktop, Tablet and Phone layouts with a full screen menu on phones."],
+        ["Contact CTA", "src/components/layout/ContactCTA.astro. Off on Contact, Privacy, Terms and 404 (showContact={false})."],
+        ["Footer", "src/components/layout/Footer.astro. Wordmark has the fluid hover effect."],
+        ["Floating CTA", "src/components/layout/FloatingCTA.astro. Turns light over dark sections."],
+      ]}
+    />
+  </GuideSection>
+
+  <GuideSection num="06" title="Scripts" desc="One small module, src/scripts/main.ts, replaces every Framer code component and override." id="scripts">
+    <GuideRows
+      rows={[
+        ["Reveal", "Appear effects, text reveal and image clip reveal (ImageMotion)."],
+        ["Count up", "Stat numbers and the 404 (CountUp)."],
+        ["Process and Team", "Hover, focus or tap makes a row active and swaps the image (ProcessHover, TeamHover)."],
+        ["Testimonial slider", "Quotes, client chips, arrows, counter and arrow keys (TestimonialSlider)."],
+        ["Carousel controls", "Counter and arrows for swipe rows on Tablet and Phone (CarouselControls)."],
+        ["Section index", "Sticky contents for Privacy and Terms (SectionIndex)."],
+        ["Floating CTA", "Light or dark depending on the section behind it (AutoInvert)."],
+        ["Fluid text", "Liquid hover on the footer wordmark (FluidText)."],
+        ["404 countdown", "Sends the visitor home after 10 seconds, any key cancels (RedirectCountdown)."],
+        ["Menu, FAQ, filters, form", "Mobile menu, FAQ open and close, Work filters, enquiry form."],
+      ]}
+    />
+  </GuideSection>
+</BaseLayout>
+
+<style>
+  .cg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    align-items: start;
+  }
+  .ci {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .ci--wide {
+    grid-column: span 2;
+  }
+  .ci--full {
+    grid-column: 1 / -1;
+  }
+  .stage {
+    padding: 24px;
+    background: var(--bg-page);
+    border: 1px solid var(--line-soft);
+  }
+  .stage--dark {
+    background: var(--bg-dark);
+  }
+  .stage--black {
+    background: var(--bg-black);
+  }
+  .stage--row {
+    display: flex;
+    gap: 8px;
+  }
+  .stage--form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 720px;
+  }
+  @media (max-width: 1439.98px) {
+    .cg {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ci--wide {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .cg {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

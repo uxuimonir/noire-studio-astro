@@ -1,0 +1,38 @@
+[
+  {
+    "id": "faq-1",
+    "order": 1,
+    "question": "How long does a project take?",
+    "answer": "Identity work runs six to ten weeks from kickoff. Exhibition and spatial projects follow the build schedule, so they are usually longer. We will tell you in the first week if the deadline is not real."
+  },
+  {
+    "id": "faq-2",
+    "order": 2,
+    "question": "Do you work with small studios?",
+    "answer": "Yes. Roughly a third of our projects are for two- or three-person practices. The scope is smaller; the care is the same."
+  },
+  {
+    "id": "faq-3",
+    "order": 3,
+    "question": "Who actually does the work?",
+    "answer": "The people on the studio page. There is no account layer, and no junior hand-off after the pitch."
+  },
+  {
+    "id": "faq-4",
+    "order": 4,
+    "question": "Can you work with our developers?",
+    "answer": "Often. We hand over Figma and Framer files, written specs and a short walkthrough, then stay available for questions during the build."
+  },
+  {
+    "id": "faq-5",
+    "order": 5,
+    "question": "What do you need from us to start?",
+    "answer": "A real brief, one decision-maker, and access to whoever knows the subject best. Budget range helps too: it decides scope more than anything else."
+  },
+  {
+    "id": "faq-6",
+    "order": 6,
+    "question": "Do you take rush work?",
+    "answer": "Rarely, and at a premium. Restraint needs time; a rushed project usually ends up louder than it should be."
+  }
+]

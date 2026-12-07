@@ -1,0 +1,51 @@
+---
+// Journal Card Small (Home "Notes on making things slowly").
+import Img from "./Img.astro";
+interface Props {
+  title: string;
+  category: string;
+  date: string;
+  image: string;
+  href: string;
+}
+const { title, category, date, image, href } = Astro.props;
+---
+<a href={href} class="jcard">
+  <div class="media zoom jcard__img"><Img file={image} /></div>
+  <div class="jcard__meta">
+    <p class="ts-label-ink c-accent-deep">{category}</p>
+    <p class="ts-label-muted">{date}</p>
+  </div>
+  <h3 class="ts-heading-h3 c-text-ink">{title}</h3>
+</a>
+
+<style>
+  .jcard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+  .jcard__img {
+    height: 240px;
+  }
+  .jcard:hover .jcard__img :global(img) {
+    transform: scale(1.04);
+  }
+  .jcard__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  @media (max-width: 1439.98px) {
+    .jcard__img {
+      height: 220px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .jcard__img {
+      height: 200px;
+    }
+  }
+</style>

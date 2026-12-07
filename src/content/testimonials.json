@@ -1,0 +1,62 @@
+[
+  {
+    "id": "halde-kunsthalle",
+    "order": 1,
+    "name": "Astrid Halle",
+    "company": "Halde Kunsthalle",
+    "role": "Director",
+    "quote": "They removed things until the sculptures were the loudest thing in the room. That took nerve, and it was right.",
+    "photo": "VworQo5G9T9xU7Q6WSRrFendcY.jpg",
+    "project": "quiet-matter"
+  },
+  {
+    "id": "baia-baths",
+    "order": 2,
+    "name": "Rui Mendes",
+    "company": "Baía Baths",
+    "role": "Managing Partner",
+    "quote": "The signage looks like it was always there. Visitors assume it is original tilework, which is the best review we could ask for.",
+    "photo": "L8vhWcsIj0qsXXxB2TCVTcS4s.jpg",
+    "project": "tidewater"
+  },
+  {
+    "id": "ferro-editions",
+    "order": 3,
+    "name": "Giulia Ferro",
+    "company": "Ferro Editions",
+    "role": "Publisher",
+    "quote": "Nine essays, nine folds. The structure sold the book before anyone read a word of it.",
+    "photo": "JENDhV8tihzgONYO22HXBG9G5Y.jpg",
+    "project": "ninefold"
+  },
+  {
+    "id": "atelier-ombra",
+    "order": 4,
+    "name": "Søren Dahl",
+    "company": "Atelier Ombra",
+    "role": "Founder",
+    "quote": "We were nervous about shooting in the dark. It became the whole brand.",
+    "photo": "1oYLzfTMeud78D2b0xOLqo2t9s.jpg",
+    "project": "lowlight"
+  },
+  {
+    "id": "kiln-room",
+    "order": 5,
+    "name": "Hana Mori",
+    "company": "Kiln Room",
+    "role": "Co-founder",
+    "quote": "An identity that changes with each firing. Nobody else offered us that; everybody else offered us a logo.",
+    "photo": "qp6mKxwGtz2kgtaUxopwzLmEo.jpg",
+    "project": "field-notes-on-clay"
+  },
+  {
+    "id": "marrow-architects",
+    "order": 6,
+    "name": "Pieter Waals",
+    "company": "Marrow Architects",
+    "role": "Partner",
+    "quote": "Thirty years of work finally findable. Our own team uses the archive more than our clients do.",
+    "photo": "as9Zs5dZsE0AskyseuzvOkvDhrE.jpg",
+    "project": "index-of-rooms"
+  }
+]

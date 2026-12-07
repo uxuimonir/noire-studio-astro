@@ -1,0 +1,40 @@
+---
+// Four stat cards in a row (two by two on tablet and phone).
+import StatCard from "@/components/ui/StatCard.astro";
+import { stats } from "@/data/site";
+interface Props {
+  bottom?: string; // desktop bottom padding
+}
+const { bottom = "140px" } = Astro.props;
+---
+<section class="stats" aria-label="Stats" style={`--stats-bottom:${bottom}`}>
+  <div class="stats__grid" data-anim style="--anim-delay:.08s">
+    {stats.map((s) => <StatCard value={s.value} label={s.label} />)}
+  </div>
+</section>
+
+<style>
+  .stats {
+    background: var(--bg-page);
+    padding: 0 64px var(--stats-bottom);
+  }
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+  @media (max-width: 1439.98px) {
+    .stats {
+      padding: 0 32px 96px;
+    }
+    .stats__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .stats {
+      padding: 0 20px 72px;
+    }
+  }
+</style>

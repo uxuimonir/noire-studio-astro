@@ -1,0 +1,52 @@
+:root{
+  --bg-page: rgb(250, 249, 246); /* Background/Page: Page background */
+  --bg-surface: rgb(240, 238, 233); /* Background/Surface: Panels and alternate sections */
+  --bg-card: rgb(244, 242, 237); /* Background/Card: Card fill */
+  --bg-dark: rgb(17, 17, 15); /* Background/Dark: Dark sections */
+  --bg-black: rgb(10, 10, 10); /* Background/Black: Contact block, mobile menu */
+  --text-ink: rgb(10, 10, 10); /* Text/Ink: Headings and primary text */
+  --text-white: rgb(255, 255, 255); /* Text/White: Text on imagery */
+  --text-muted: rgb(110, 110, 110); /* Text/Muted: Secondary text */
+  --text-muted-inverse: rgb(165, 165, 165); /* Text/Muted Inverse: Secondary text on dark */
+  --text-body: rgb(96, 96, 92); /* Text/Body: Paragraphs */
+  --text-soft: rgb(120, 120, 120); /* Text/Soft: Captions and meta */
+  --text-taupe: rgb(168, 163, 150); /* Text/Taupe: Numbers and idle labels */
+  --text-taupe-light: rgb(186, 182, 172); /* Text/Taupe Light: Idle rows, text on dark */
+  --text-gray-light: rgb(160, 160, 160); /* Text/Gray Light: Quiet labels on dark */
+  --text-stone: rgb(200, 198, 192); /* Text/Stone: Quiet text on dark */
+  --text-on-dark: rgb(247, 245, 240); /* Text/On Dark: Primary text on dark */
+  --text-on-dark-60: rgba(247, 245, 240, 0.6); /* Text/On Dark 60: Quiet text on dark */
+  --text-white-85: rgba(255, 255, 255, 0.85); /* Text/White 85: Hero body on imagery */
+  --text-white-90: rgba(255, 255, 255, 0.9); /* Text/White 90: Hero labels on imagery */
+  --line-subtle: rgb(215, 215, 215); /* Line/Subtle: Quiet divider */
+  --line-soft: rgb(222, 219, 212); /* Line/Soft: Default hairline */
+  --line-strong: rgb(211, 207, 198); /* Line/Strong: Emphasis hairline */
+  --line-dark: rgb(42, 41, 37); /* Line/Dark: Hairline on dark */
+  --line-on-dark-25: rgba(247, 245, 240, 0.25); /* Line/On Dark 25: Divider on dark */
+  --line-on-dark-18: rgba(247, 245, 240, 0.18); /* Line/On Dark 18: Quiet divider on dark */
+  --line-ink-8: rgba(17, 17, 15, 0.08); /* Line/Ink 8: Nav border */
+  --line-page-40: rgba(250, 249, 246, 0.4); /* Line/Page 40: Divider on imagery */
+  --overlay-dark-38: rgba(0, 0, 0, 0.38); /* Overlay/Dark 38: Hero scrim */
+  --overlay-dark-40: rgba(0, 0, 0, 0.4); /* Overlay/Dark 40: Hero scrim, strong */
+  --overlay-ink-68: rgba(10, 10, 10, 0.68); /* Overlay/Ink 68: CTA scrim */
+  --gray-800: rgb(51, 51, 51); /* Gray/800: Rule on dark */
+  --gray-500: rgb(140, 140, 140); /* Gray/500: Status dot */
+  --gray-200: rgb(225, 225, 225); /* Gray/200: End rule */
+  --accent-deep: rgb(90, 90, 90); /* Accent/Deep: Category label */
+
+  /* Fonts */
+  --font-display: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-ui: "Inter Tight Variable", "Inter Tight", "Inter Variable", system-ui, sans-serif;
+
+  /* Layout */
+  --page-x: 64px;        /* side padding: 64 desktop, 32 tablet, 20 phone */
+  --nav-h: 72px;
+  --hairline: 1px;
+  --radius: 0px;          /* the system has no rounded corners */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) and (max-width: 1439.98px){:root{--page-x:32px}}
+@media (max-width: 767.98px){:root{--page-x:20px}}
+

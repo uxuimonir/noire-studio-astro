@@ -1,0 +1,46 @@
+---
+// Process Step card. Kept for the design system (the live pages use Process Row).
+interface Props {
+  number: string;
+  title: string;
+  text: string;
+}
+const { number, title, text } = Astro.props;
+---
+<div class="pstep">
+  <p class="ts-heading-display-48-b-2 c-text-taupe">{number}</p>
+  <div class="pstep__copy">
+    <p class="ts-heading-title-28 c-text-ink">{title}</p>
+    <p class="ts-body-medium c-text-body">{text}</p>
+  </div>
+</div>
+
+<style>
+  .pstep {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    height: 290px;
+    padding: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+  }
+  .pstep__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  @media (max-width: 1439.98px) {
+    .pstep {
+      gap: 40px;
+      height: 260px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .pstep {
+      gap: 36px;
+      height: auto;
+      padding: 24px;
+    }
+  }
+</style>

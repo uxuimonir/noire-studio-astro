@@ -1,0 +1,407 @@
+[
+  {
+    "id": "quiet-matter-1",
+    "project": "quiet-matter",
+    "order": 1,
+    "image": "bfnnPXa3sCogDtzu0vhwFyBIjwk.jpg",
+    "alt": "An empty vaulted white room with a brick floor.",
+    "caption": "Main hall, plinth heights set to the reading line.",
+    "layout": "full"
+  },
+  {
+    "id": "quiet-matter-2",
+    "project": "quiet-matter",
+    "order": 2,
+    "image": "829iqZrYzfCIN110s0ChnwPqSg.jpg",
+    "alt": "Weathered stone blocks arranged in an open space.",
+    "caption": "Pair of forms, catalogue plate 12.",
+    "layout": "inset"
+  },
+  {
+    "id": "quiet-matter-3",
+    "project": "quiet-matter",
+    "order": 3,
+    "image": "xggcfe2id7HDV5oXZ7b6mKhvP4.jpg",
+    "alt": "Close-up of a rough grey stone surface.",
+    "caption": "Surface study used for the cover.",
+    "layout": "inset"
+  },
+  {
+    "id": "quiet-matter-4",
+    "project": "quiet-matter",
+    "order": 4,
+    "image": "ZeSZp6Tec7FGwUTLaOX958snoo.jpg",
+    "alt": "White objects on a floating white shelf.",
+    "caption": "Room four: works on paper hung at 1.1 m.",
+    "layout": "wide"
+  },
+  {
+    "id": "quiet-matter-5",
+    "project": "quiet-matter",
+    "order": 5,
+    "image": "as04z8zGNjXe4oQtR0wHL7i0Y.jpg",
+    "alt": "Curved white structural ribs in soft light.",
+    "caption": "Low plinths, west gallery.",
+    "layout": "pair"
+  },
+  {
+    "id": "quiet-matter-6",
+    "project": "quiet-matter",
+    "order": 6,
+    "image": "4STfNrfOI1poarljwwITzKrqM.jpg",
+    "alt": "A marble sphere on a stone block casting a soft shadow.",
+    "caption": "Study of a single form in raking light.",
+    "layout": "pair"
+  },
+  {
+    "id": "tidewater-1",
+    "project": "tidewater",
+    "order": 1,
+    "image": "kx1jjbsbKL1kisud17czeJK3OSY.jpg",
+    "alt": "An outdoor pool with loungers beside calm water.",
+    "caption": "Pool hall, late afternoon through the arched window.",
+    "layout": "full"
+  },
+  {
+    "id": "tidewater-2",
+    "project": "tidewater",
+    "order": 2,
+    "image": "FGR0hLzUBUCGkzfvyAHqajYs.jpg",
+    "alt": "Close-up of green hexagonal glazed tiles.",
+    "caption": "Glazed tile field, changing rooms.",
+    "layout": "pair"
+  },
+  {
+    "id": "tidewater-3",
+    "project": "tidewater",
+    "order": 3,
+    "image": "dEM5Vn2OGDMq9NQImLYHCz5A.jpg",
+    "alt": "Rippling water over a pale pool floor.",
+    "caption": "Caustic light on the pool floor.",
+    "layout": "pair"
+  },
+  {
+    "id": "tidewater-4",
+    "project": "tidewater",
+    "order": 4,
+    "image": "s7qLiwqpfSWqV1IqhtW2tyIaRJo.jpg",
+    "alt": "A grid of small blue pool tiles under water.",
+    "caption": "Fired depth marker, 1.40 m.",
+    "layout": "inset"
+  },
+  {
+    "id": "tidewater-5",
+    "project": "tidewater",
+    "order": 5,
+    "image": "rvCsT1hD9msFwwMRjpMxuaYK1o.jpg",
+    "alt": "A calm sea horizon in soft pink and blue bands.",
+    "caption": "View from the outdoor deck.",
+    "layout": "wide"
+  },
+  {
+    "id": "ninefold-1",
+    "project": "ninefold",
+    "order": 1,
+    "image": "tI9SgGwpT7s4zA0Jy1E2kOUuI.jpg",
+    "alt": "An open book resting on a white surface.",
+    "caption": "Opening spread, essay three.",
+    "layout": "wide"
+  },
+  {
+    "id": "ninefold-2",
+    "project": "ninefold",
+    "order": 2,
+    "image": "BJuaFdmTlCPxGCxCmZjFUIPEVI.jpg",
+    "alt": "A slim stack of books with coloured spines.",
+    "caption": "The full edition, stacked.",
+    "layout": "inset"
+  },
+  {
+    "id": "ninefold-3",
+    "project": "ninefold",
+    "order": 3,
+    "image": "Mq3ELni7sB2Risjm6ZTYQiMVG7o.jpg",
+    "alt": "Curved sheets of white paper in soft light.",
+    "caption": "A single folded sheet before sewing.",
+    "layout": "inset"
+  },
+  {
+    "id": "ninefold-4",
+    "project": "ninefold",
+    "order": 4,
+    "image": "QQTm2oOy1cXWppwvqpoUX8ZjnC8.jpg",
+    "alt": "Rows of metal letterpress type in a case.",
+    "caption": "Typesetting detail, 10.5/15 pt.",
+    "layout": "pair"
+  },
+  {
+    "id": "ninefold-5",
+    "project": "ninefold",
+    "order": 5,
+    "image": "HH5tcEUPxb32M4rnclA6ttEU.jpg",
+    "alt": "The pages of an open book seen from the edge.",
+    "caption": "Fore-edge, uncut.",
+    "layout": "pair"
+  },
+  {
+    "id": "ninefold-6",
+    "project": "ninefold",
+    "order": 6,
+    "image": "5Agbq7SQbEpMuNSEs1P0Ysne4B0.jpg",
+    "alt": "Coloured book covers side by side.",
+    "caption": "Cover family, nine colourways.",
+    "layout": "full"
+  },
+  {
+    "id": "lowlight-1",
+    "project": "lowlight",
+    "order": 1,
+    "image": "jkQVrl3NxdCHAyxmPG7a9URJxC0.jpg",
+    "alt": "A black pendant lamp hanging in a dim room.",
+    "caption": "Dome pendant, kitchen, 11 pm.",
+    "layout": "inset"
+  },
+  {
+    "id": "lowlight-2",
+    "project": "lowlight",
+    "order": 2,
+    "image": "ZOsHidLRJ5KNfi0Eyh17ESBVY.jpg",
+    "alt": "A faint warm light on a dark wall.",
+    "caption": "Wall wash study.",
+    "layout": "full"
+  },
+  {
+    "id": "lowlight-3",
+    "project": "lowlight",
+    "order": 3,
+    "image": "R96tteYzwARCx194fODo8m8fL8.jpg",
+    "alt": "A red dome lamp glowing in a dim room.",
+    "caption": "Opal globe, detail.",
+    "layout": "inset"
+  },
+  {
+    "id": "lowlight-4",
+    "project": "lowlight",
+    "order": 4,
+    "image": "ZQz5Ci1CdZY1JtjRGOolwHZbub0.jpg",
+    "alt": "A collection of brass pendant lamps hung at different heights.",
+    "caption": "Collection in sequence.",
+    "layout": "wide"
+  },
+  {
+    "id": "lowlight-5",
+    "project": "lowlight",
+    "order": 5,
+    "image": "L2LUmU0ZCIg8levzwJEDEO4Yk4.jpg",
+    "alt": "Shadows of plants and a shutter cast across a pale wall.",
+    "caption": "Cast shadow, hallway.",
+    "layout": "pair"
+  },
+  {
+    "id": "lowlight-6",
+    "project": "lowlight",
+    "order": 6,
+    "image": "lF9M09NWIGJVATz96HNvIb19qNw.jpg",
+    "alt": "A table lamp lighting a stack of old books in darkness.",
+    "caption": "Index plate, table lamp no. 4.",
+    "layout": "pair"
+  },
+  {
+    "id": "field-notes-on-clay-1",
+    "project": "field-notes-on-clay",
+    "order": 1,
+    "image": "o4pjaVlGRe9F38sIVdxnPEcnSAA.jpg",
+    "alt": "A row of ceramic vessels in earthy glazes.",
+    "caption": "Season one, finished pieces.",
+    "layout": "full"
+  },
+  {
+    "id": "field-notes-on-clay-2",
+    "project": "field-notes-on-clay",
+    "order": 2,
+    "image": "0jcp3dNQiwW8rtVTxiUotZsjU.jpg",
+    "alt": "Close-up of a pale blue-grey glaze.",
+    "caption": "Ash glaze test, palette source.",
+    "layout": "inset"
+  },
+  {
+    "id": "field-notes-on-clay-3",
+    "project": "field-notes-on-clay",
+    "order": 3,
+    "image": "Z1oUqFnWT1OlEsVrUeRKVMWDfo0.jpg",
+    "alt": "Two small ceramic vessels against a linen backdrop.",
+    "caption": "Packaging shoot, linen ground.",
+    "layout": "inset"
+  },
+  {
+    "id": "field-notes-on-clay-4",
+    "project": "field-notes-on-clay",
+    "order": 4,
+    "image": "p1Gv4XE9KUF6WO2Kh4Z041JP9M.jpg",
+    "alt": "Ceramic plates seen from directly above.",
+    "caption": "Plate family, overhead.",
+    "layout": "pair"
+  },
+  {
+    "id": "field-notes-on-clay-5",
+    "project": "field-notes-on-clay",
+    "order": 5,
+    "image": "NNWdreXBCwhOZ4pgfsNfdBtmtLk.jpg",
+    "alt": "A single stoneware bottle on a white table.",
+    "caption": "Stamped base, bottle no. 7.",
+    "layout": "pair"
+  },
+  {
+    "id": "field-notes-on-clay-6",
+    "project": "field-notes-on-clay",
+    "order": 6,
+    "image": "M1pIk6xmgSw4TljnK3N8NhIriQ.jpg",
+    "alt": "Studio shelves filled with finished and unfired ceramics.",
+    "caption": "Studio shelves before a firing.",
+    "layout": "wide"
+  },
+  {
+    "id": "index-of-rooms-1",
+    "project": "index-of-rooms",
+    "order": 1,
+    "image": "SI7zhJRvOQ6E2z7EtCGKQs1G24.jpg",
+    "alt": "A corridor with daylight at the far end.",
+    "caption": "Corridor, Sint-Jan housing, 2009.",
+    "layout": "full"
+  },
+  {
+    "id": "index-of-rooms-2",
+    "project": "index-of-rooms",
+    "order": 2,
+    "image": "r5cmKCfXnEVhx9eMXpy091MsjY.jpg",
+    "alt": "A pale minimal staircase along a white wall.",
+    "caption": "Stair, school extension.",
+    "layout": "inset"
+  },
+  {
+    "id": "index-of-rooms-3",
+    "project": "index-of-rooms",
+    "order": 3,
+    "image": "2VtqLOGlKaPHPFORDpDdGOvQMDk.jpg",
+    "alt": "A facade made of a regular grid of windows.",
+    "caption": "Facade grid, archive entry 0412.",
+    "layout": "pair"
+  },
+  {
+    "id": "index-of-rooms-4",
+    "project": "index-of-rooms",
+    "order": 4,
+    "image": "Uz0ZuNcqu7WgrN2jbkz12oCiC2Q.jpg",
+    "alt": "Light through a curtained window in a dim room.",
+    "caption": "Opening, reading room.",
+    "layout": "pair"
+  },
+  {
+    "id": "index-of-rooms-5",
+    "project": "index-of-rooms",
+    "order": 5,
+    "image": "31aOj9b25VYx14gBciJPb8NBI4s.jpg",
+    "alt": "An architectural plan with a pencil resting on it.",
+    "caption": "Plan drawing, redrawn for the index.",
+    "layout": "wide"
+  },
+  {
+    "id": "index-of-rooms-6",
+    "project": "index-of-rooms",
+    "order": 6,
+    "image": "Kfi30Z3eziOC5S4b7biKHdfyPkw.jpg",
+    "alt": "Bright light and shadow across a pale floor.",
+    "caption": "Column shadows, market hall.",
+    "layout": "inset"
+  },
+  {
+    "id": "the-long-table-1",
+    "project": "the-long-table",
+    "order": 1,
+    "image": "1vWXLnPSJ19J97DcUk6wJ0dWXk.jpg",
+    "alt": "A long table set for dinner with candles.",
+    "caption": "The table, set for eighteen.",
+    "layout": "wide"
+  },
+  {
+    "id": "the-long-table-2",
+    "project": "the-long-table",
+    "order": 2,
+    "image": "d2x4icReU3yDLBI4rbfw7kSQMbY.jpg",
+    "alt": "A white plate on a striped placemat.",
+    "caption": "Plate, second course.",
+    "layout": "inset"
+  },
+  {
+    "id": "the-long-table-3",
+    "project": "the-long-table",
+    "order": 3,
+    "image": "gPSTg6408XBNfhrKhq5ijIkS4.jpg",
+    "alt": "A table laid with glasses, flowers and linen.",
+    "caption": "Glass and bread, before service.",
+    "layout": "pair"
+  },
+  {
+    "id": "the-long-table-4",
+    "project": "the-long-table",
+    "order": 4,
+    "image": "ak7Oap21p4rx9oCk8Gl7ela2Y.jpg",
+    "alt": "A printed menu card in a wooden frame.",
+    "caption": "Daily menu, letterpress.",
+    "layout": "pair"
+  },
+  {
+    "id": "the-long-table-5",
+    "project": "the-long-table",
+    "order": 5,
+    "image": "gWhj4x9IQIb0VTO7HyxdzORo.jpg",
+    "alt": "Folded linen napkins stacked in soft light.",
+    "caption": "Napkin folds, embroidered mark.",
+    "layout": "full"
+  },
+  {
+    "id": "paper-weather-1",
+    "project": "paper-weather",
+    "order": 1,
+    "image": "jG1OZPHc2rhLIoqzQ7jPqRdfe3M.jpg",
+    "alt": "Scattered sheets of white paper covering the frame.",
+    "caption": "Week 14: a wet April.",
+    "layout": "inset"
+  },
+  {
+    "id": "paper-weather-2",
+    "project": "paper-weather",
+    "order": 2,
+    "image": "mx6gaAgN6H1t56bI9MRhPSJm4.jpg",
+    "alt": "A minimal print of arcs and circles hung on a pale wall.",
+    "caption": "Weeks 30 to 32 hung together.",
+    "layout": "wide"
+  },
+  {
+    "id": "paper-weather-3",
+    "project": "paper-weather",
+    "order": 3,
+    "image": "At1ykJsQBi9Y7ORQh4lTRpKZC4.jpg",
+    "alt": "A fine halftone dot pattern.",
+    "caption": "Halftone detail, yellow over blue.",
+    "layout": "inset"
+  },
+  {
+    "id": "paper-weather-4",
+    "project": "paper-weather",
+    "order": 4,
+    "image": "wiYFCqYiYoIRTI09VG2QWT0b33M.jpg",
+    "alt": "Close-up of an inked screen-printing frame.",
+    "caption": "Poster for the exhibition.",
+    "layout": "pair"
+  },
+  {
+    "id": "paper-weather-5",
+    "project": "paper-weather",
+    "order": 5,
+    "image": "G5ZQn1MC2NSMCVudiQxBYimEU.jpg",
+    "alt": "Colour proofs examined under a loupe.",
+    "caption": "Misregistration as wind.",
+    "layout": "pair"
+  }
+]

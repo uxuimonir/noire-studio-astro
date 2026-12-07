@@ -1,0 +1,33 @@
+---
+// Contact Detail Row. Key and value on the dark contact block. Email values become links.
+interface Props {
+  label: string;
+  value: string;
+  href?: string;
+}
+const { label, value, href } = Astro.props;
+---
+<div class="cdrow">
+  <dt class="ts-label-inverse-muted cdrow__key">{label}</dt>
+  <dd class="ts-body-base-inverse c-text-white cdrow__val">
+    {href ? <a href={href} class="link-statement">{value}</a> : value}
+  </dd>
+</div>
+
+<style>
+  .cdrow {
+    display: flex;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-on-dark-25);
+  }
+  .cdrow__key {
+    width: 140px;
+    flex: none;
+  }
+  .cdrow__val {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

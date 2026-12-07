@@ -1,0 +1,203 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Img from "@/components/ui/Img.astro";
+import Button from "@/components/ui/Button.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import TextLinkInk from "@/components/ui/TextLinkInk.astro";
+
+const links = [
+  { n: "01", text: "Identity, books, spaces and exhibitions.", label: "See the projects →", href: "/work" },
+  { n: "02", text: "Six disciplines, one way of working.", label: "What we do →", href: "/services" },
+  { n: "03", text: "Short essays from the studio.", label: "Read the notes →", href: "/journal" },
+  { n: "04", text: "Tell us what you are making.", label: "Start a project →", href: "/contact" },
+];
+---
+<BaseLayout
+  title="Page not found | Noiré"
+  description="This page has moved or no longer exists. Return to the Noiré homepage or browse selected work."
+  image="43RBaW0jFQnFyvVuFIva4NBB0E.jpg"
+  noindex
+  showContact={false}
+>
+  <section class="nf" aria-label="Page not found">
+    <div class="nf__hero">
+      <Img file="tAm0wc1sjThWxkCitpcnO4rABWQ.jpg" loading="eager" fetchpriority="high" />
+      <div class="nf__scrim" aria-hidden="true"></div>
+      <div class="nf__content">
+        <p class="ts-label-ink c-text-white-85">Error 404: Page not found</p>
+        <h1 class="ts-heading-display-mega c-text-white nf__code" data-countup data-text-reveal data-mount>404</h1>
+        <div class="nf__group">
+          <div class="nf__message">
+            <p class="ts-body-base-inverse-muted c-text-white-90" style="text-wrap:pretty">
+              This room is empty. The page may have moved, or the link was mistyped. The work is still here.
+            </p>
+            <p class="ts-body-base-inverse-muted c-text-white-90 nf__count" style="text-wrap:pretty" aria-live="polite" data-redirect>
+              Taking you home in 10s. Press any key to stay.
+            </p>
+          </div>
+          <div class="nf__actions">
+            <Button label="Back home" href="/" variant="light" />
+            <TextLink label="View the work" href="/work" variant="light" />
+          </div>
+        </div>
+      </div>
+      <div class="media zoom nf__inset" aria-hidden="true" data-reveal>
+        <Img file="wELAPERqgS5Vx3BjUhQkPuBM.jpg" />
+      </div>
+    </div>
+
+    <nav class="nf__links" aria-label="Where to go next">
+      {
+        links.map((l) => (
+          <div class="nf__col">
+            <div class="rule" aria-hidden="true"></div>
+            <p class="ts-label-muted">{l.n}</p>
+            <p class="ts-body-large">{l.text}</p>
+            <TextLinkInk label={l.label} href={l.href} />
+          </div>
+        ))
+      }
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    background: var(--bg-page);
+    overflow: clip;
+  }
+  .nf__hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 150px 64px 72px;
+    overflow: clip;
+    background: var(--bg-dark);
+  }
+  .nf__hero > :global(img) {
+    z-index: -2;
+  }
+  .nf__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(18, 18, 16, 0.54) 0%, rgba(18, 18, 16, 0.57) 45%, rgba(18, 18, 16, 0.8) 100%);
+  }
+  .nf__content {
+    position: relative;
+    z-index: 1;
+    width: 640px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .nf__code {
+    color: var(--text-white);
+  }
+  .nf__group {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .nf__message {
+    width: 460px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .nf__count {
+    opacity: 0.7;
+  }
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px;
+  }
+  .nf__inset {
+    position: relative;
+    z-index: 1;
+    width: 300px;
+    height: 400px;
+    flex: none;
+  }
+  .nf__links {
+    display: flex;
+    gap: 32px;
+    padding: 80px 64px 112px;
+  }
+  .nf__col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  @media (max-width: 1439.98px) {
+    .nf__hero {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-end;
+      gap: 40px;
+      min-height: 720px;
+      padding: 132px 40px 56px;
+    }
+    .nf__scrim {
+      background: linear-gradient(180deg, rgba(17, 17, 15, 0.28) 0%, rgba(17, 17, 15, 0.18) 45%, rgba(17, 17, 15, 0.6) 100%);
+    }
+    .nf__content {
+      width: 100%;
+      padding-bottom: 48px;
+    }
+    .nf__group {
+      gap: 24px;
+    }
+    .nf__message {
+      width: 86%;
+    }
+    .nf__actions {
+      gap: 24px;
+    }
+    .nf__inset {
+      width: 220px;
+      height: 290px;
+    }
+    .nf__links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 56px 40px 80px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .nf__hero {
+      padding: 110px 20px 40px;
+    }
+    .nf__content {
+      gap: 28px;
+      padding: 56px 0 48px;
+    }
+    .nf__message {
+      width: 100%;
+    }
+    .nf__actions {
+      gap: 16px 24px;
+    }
+    .nf__inset {
+      width: 170px;
+      height: 220px;
+    }
+    .nf__links {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding: 48px 20px 64px;
+    }
+  }
+</style>

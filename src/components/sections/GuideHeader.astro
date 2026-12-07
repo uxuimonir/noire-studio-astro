@@ -1,0 +1,35 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+}
+const { eyebrow, title, lede } = Astro.props;
+---
+<header class="ghead">
+  <p class="ts-label-muted">{eyebrow}</p>
+  <h1 class="ts-heading-display-l c-text-ink">{title}</h1>
+  <p class="ts-body-large-muted ghead__lede">{lede}</p>
+</header>
+
+<style>
+  .ghead {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 160px 80px 96px;
+  }
+  .ghead__lede {
+    max-width: 760px;
+  }
+  @media (max-width: 1439.98px) {
+    .ghead {
+      padding: 140px 32px 72px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .ghead {
+      padding: 120px 20px 56px;
+    }
+  }
+</style>

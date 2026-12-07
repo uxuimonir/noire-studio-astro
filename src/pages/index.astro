@@ -1,0 +1,539 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Img from "@/components/ui/Img.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import TextLinkInk from "@/components/ui/TextLinkInk.astro";
+import ProjectCard from "@/components/ui/ProjectCard.astro";
+import ServiceRow from "@/components/ui/ServiceRow.astro";
+import JournalCardSmall from "@/components/ui/JournalCardSmall.astro";
+import Icon from "@/components/ui/Icon.astro";
+import StatsSection from "@/components/sections/StatsSection.astro";
+import ProcessSection from "@/components/sections/ProcessSection.astro";
+import TestimonialSection from "@/components/sections/TestimonialSection.astro";
+import CarouselControls from "@/components/sections/CarouselControls.astro";
+import { site } from "@/data/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection("journal")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const featured = projects.find((p) => p.id === "lowlight") ?? projects[0];
+---
+<BaseLayout
+  title="Noiré | Independent design studio, Lisbon"
+  description="Noiré is an independent studio for identities, exhibitions, editorial and spatial design. Selected work, process and journal."
+  image="E0N7GyHqtGevLvYjdeHTu2M6cFo.jpg"
+>
+  <!-- Hero -->
+  <section class="hero" aria-label="Introduction">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="/images/j3TZCrhAKyoIWd9YzguIFdSjGkc.jpg"
+      aria-hidden="true"
+      data-anim
+      data-mount
+      style="--anim-y:30px;--anim-delay:.65s"
+    >
+      <source src={site.heroVideo} type="video/mp4" />
+    </video>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <h1 class="hero__title" data-text-reveal data-mount>NOIRÉ<br />STUDIO.</h1>
+    <p class="ts-body-medium c-text-white hero__lede" data-anim data-mount style="--anim-y:30px;--anim-delay:.8s">
+      We design rooms, books and identities that feel considered, look timeless and work for the people inside them.
+    </p>
+    <p class="ts-body-tiny c-text-white hero__meta" data-anim data-mount style="--anim-y:30px;--anim-delay:.95s">BASED IN LISBON &nbsp; // &nbsp; SINCE 2021</p>
+    <div class="hero__link" data-anim data-mount style="--anim-y:30px;--anim-delay:1.1s">
+      <TextLink label="View projects" href="/work" variant="light" />
+    </div>
+  </section>
+
+  <!-- Studio statement -->
+  <section class="statement" aria-label="Studio statement">
+    <p class="ts-body-tiny c-text-soft" data-anim style="--anim-delay:.08s">(01)&nbsp; STUDIO</p>
+    <h2 class="ts-heading-display-72 t-ts-heading-display-44 p-ts-heading-display-34 c-text-ink statement__title" data-text-reveal>
+      We start with the material, add as little as we can, and stay until it is made.
+    </h2>
+    <p class="ts-body-regular-16 c-text-soft statement__body" data-anim style="--anim-delay:.24s">
+      Noiré is a small studio for exhibitions, books and identities. We work with museums, publishers and makers who care about how things are held, read and remembered.
+    </p>
+  </section>
+
+  <!-- Selected work -->
+  <section class="work" aria-label="Selected work" data-carousel>
+    <div class="work__head" data-anim style="--anim-delay:.08s">
+      <h2 class="ts-heading-display-48 t-ts-heading-display-40 p-ts-heading-display-32 c-text-ink">Selected work</h2>
+      <TextLink label="All projects" href="/work" />
+    </div>
+    <div class="work__cards no-scrollbar" data-carousel-track data-anim style="--anim-delay:.16s">
+      {
+        projects.slice(0, 3).map((p) => (
+          <div class="work__card">
+            <ProjectCard title={p.data.title} year={p.data.year} image={p.data.thumbnail} href={`/work/${p.id}`} />
+          </div>
+        ))
+      }
+    </div>
+    <CarouselControls />
+  </section>
+
+  <StatsSection bottom="140px" />
+
+  <!-- Featured case study -->
+  <section class="case" aria-label="Featured case study" data-dark>
+    <div class="media zoom case__img" data-reveal>
+      <Img file="tAm0wc1sjThWxkCitpcnO4rABWQ.jpg" alt="Raking shadow across the stone wall of the Lowlight museum wing" />
+    </div>
+    <div class="case__text" data-anim style="--anim-delay:.16s">
+      <p class="ts-body-tiny c-text-gray-light">FEATURED CASE STUDY</p>
+      <h2 class="ts-heading-row-title t-ts-heading-display-44-b p-ts-heading-display-34-b c-text-on-dark case__title">Lowlight: a museum wing built from shadow.</h2>
+      <p class="ts-body-regular-16 c-text-taupe-light case__body">
+        A two-year commission to design the identity, signage and printed guides for a new concrete wing. Every material was chosen to age slowly.
+      </p>
+      <dl class="case__facts">
+        <div><dt class="ts-body-tiny c-text-gray-light">CLIENT</dt><dd class="ts-body-regular-16 c-text-white">Museum of Form</dd></div>
+        <div><dt class="ts-body-tiny c-text-gray-light">YEAR</dt><dd class="ts-body-regular-16 c-text-white">2025</dd></div>
+        <div><dt class="ts-body-tiny c-text-gray-light">SCOPE</dt><dd class="ts-body-regular-16 c-text-white">Identity, spatial</dd></div>
+      </dl>
+      <TextLink label="Read the case study" href={`/work/${featured.id}`} variant="light" />
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" aria-label="Services">
+    <p class="ts-body-tiny c-text-soft" data-anim style="--anim-delay:.08s">SERVICES</p>
+    <div class="services__list" data-anim style="--anim-delay:.16s">
+      {
+        services.slice(0, 4).map((s) => (
+          <ServiceRow title={s.data.title} summary={s.data.summary} price={s.data.price} image={s.data.image} href={`/services/${s.id}`} />
+        ))
+      }
+    </div>
+    <div class="services__end" aria-hidden="true" data-anim style="--anim-delay:.24s"></div>
+  </section>
+
+  <ProcessSection pad="home" />
+
+  <!-- About -->
+  <section class="about" aria-label="About">
+    <div class="about__text" data-anim style="--anim-delay:.08s">
+      <p class="ts-body-tiny c-text-soft">(02)&nbsp; ABOUT</p>
+      <p class="ts-heading-row-title t-ts-heading-display-xs p-ts-heading-display-32-b c-text-ink about__title">Six people, one long table.</p>
+      <p class="ts-body-regular-16 c-text-soft about__body">
+        Noiré is an independent studio in Lisbon. We keep the team small so the person you meet is the person who makes your work.
+      </p>
+      <TextLink label="Meet the studio" href="/about" />
+    </div>
+    <div class="media zoom about__img" data-reveal>
+      <Img file="7SUVecEAinR4aKNjOmfM6cfYIKA.jpg" alt="The studio chair by the window in the Lisbon studio" />
+    </div>
+  </section>
+
+  <TestimonialSection />
+
+  <!-- Journal -->
+  <section class="journal" aria-label="From the journal" data-carousel>
+    <div class="journal__head" data-anim style="--anim-delay:.08s">
+      <div class="journal__title">
+        <div class="journal__label">
+          <Icon name="newspaper" color="var(--text-muted)" />
+          <p class="ts-label-muted">Journal</p>
+        </div>
+        <h2 class="ts-heading-display-m c-text-ink" data-anim style="--anim-y:18px">Notes on making things slowly.</h2>
+      </div>
+      <TextLinkInk label="All notes →" href="/journal" />
+    </div>
+    <div class="journal__stories no-scrollbar" data-carousel-track data-anim style="--anim-delay:.16s">
+      {
+        posts.slice(0, 4).map((p) => (
+          <div class="journal__card">
+            <JournalCardSmall title={p.data.title} category={p.data.category} date={p.data.dateLabel} image={p.data.thumbnail} href={`/journal/${p.id}`} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="journal__controls"><CarouselControls /></div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: clip;
+    background: var(--bg-dark) url("/images/j3TZCrhAKyoIWd9YzguIFdSjGkc.jpg") center / cover no-repeat;
+  }
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.35) 0%, rgba(10, 10, 10, 0.25) 50%, rgba(10, 10, 10, 0.7) 100%);
+  }
+  .hero__title {
+    position: absolute;
+    left: 64px;
+    top: 340px;
+    width: 700px;
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 32;
+    font-weight: 400;
+    font-size: 128px;
+    line-height: 0.95em;
+    letter-spacing: -0.04em;
+    color: var(--text-white);
+  }
+  .hero__lede {
+    position: absolute;
+    left: 64px;
+    bottom: 48px;
+    width: 402px;
+  }
+  .hero__meta {
+    position: absolute;
+    right: 64px;
+    top: 400px;
+    white-space: pre;
+  }
+  .hero__link {
+    position: absolute;
+    right: 64px;
+    bottom: 48px;
+  }
+
+  /* Statement */
+  .statement {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding: 100px 64px;
+    background: var(--bg-page);
+  }
+  .statement__title {
+    max-width: 1007px;
+  }
+  .statement__body {
+    max-width: 480px;
+  }
+
+  /* Selected work */
+  .work {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding: 0 64px 100px;
+    background: var(--bg-page);
+  }
+  .work__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .work__cards {
+    display: flex;
+    gap: 16px;
+  }
+  .work__card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* Featured case study */
+  .case {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding: 120px 64px;
+    background: var(--text-ink);
+  }
+  .case__img,
+  .case__text {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .case__img {
+    height: 720px;
+    background: var(--bg-dark);
+  }
+  .case__text {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .case__body {
+    max-width: 460px;
+  }
+  .case__facts {
+    display: flex;
+    gap: 48px;
+    width: 100%;
+    padding-top: 28px;
+    border-top: 1px solid var(--gray-800);
+  }
+  .case__facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Services */
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 110px 64px;
+    background: var(--bg-page);
+  }
+  .services__list {
+    display: flex;
+    flex-direction: column;
+  }
+  .services__end {
+    height: 1px;
+    background: var(--gray-200);
+  }
+
+  /* About */
+  .about {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding: 100px 64px 120px;
+    background: var(--bg-page);
+  }
+  .about__text,
+  .about__img {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .about__text {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .about__title {
+    width: 65.58%;
+  }
+  .about__body {
+    max-width: 440px;
+  }
+  .about__img {
+    height: 720px;
+  }
+
+  /* Journal */
+  .journal {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding: 80px 64px;
+    background: var(--text-white);
+  }
+  .journal__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-left: 336px;
+  }
+  .journal__title {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 760px;
+    max-width: 100%;
+  }
+  .journal__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .journal__stories {
+    display: flex;
+    gap: 24px;
+  }
+  .journal__card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .journal__controls {
+    display: none;
+  }
+
+  /* Tablet */
+  @media (max-width: 1439.98px) {
+    .hero__title {
+      left: 40px;
+      top: 260px;
+      width: 600px;
+      font-size: 88px;
+    }
+    .hero__lede {
+      left: 40px;
+      bottom: 40px;
+      width: 418px;
+    }
+    .hero__meta {
+      display: none;
+    }
+    .hero__link {
+      right: 40px;
+    }
+    .statement {
+      gap: 32px;
+      padding: 96px 32px;
+    }
+    .statement__title,
+    .statement__body {
+      max-width: none;
+    }
+    .work {
+      gap: 40px;
+      padding: 0 32px 100px;
+    }
+    .work__cards {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .work__card {
+      flex: 0 0 340px;
+      scroll-snap-align: start;
+    }
+    .case {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 40px;
+      padding: 96px 32px;
+    }
+    .case__img {
+      flex: none;
+      height: 420px;
+    }
+    .case__title {
+      color: var(--text-white);
+    }
+    .case__body {
+      max-width: none;
+    }
+    .services {
+      padding: 96px 32px;
+    }
+    .about {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 40px;
+      padding: 100px 32px;
+    }
+    .about__img {
+      flex: none;
+      height: 420px;
+    }
+    .about__body {
+      max-width: none;
+    }
+    .journal {
+      gap: 40px;
+      padding: 88px 40px;
+    }
+    .journal__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      padding-left: 0;
+    }
+    .journal__title {
+      width: 100%;
+    }
+    .journal__stories {
+      flex-wrap: wrap;
+      gap: 40px 24px;
+    }
+    .journal__card {
+      flex: 0 0 calc(50% - 12px);
+    }
+  }
+
+  /* Phone */
+  @media (max-width: 767.98px) {
+    .hero__title {
+      left: 20px;
+      top: 230px;
+      width: 340px;
+      max-width: calc(100% - 40px);
+      font-size: 60px;
+    }
+    .hero__lede {
+      left: 20px;
+      bottom: 40px;
+      width: 280px;
+      max-width: calc(100% - 140px);
+    }
+    .hero__link {
+      bottom: 24px;
+      right: 24px;
+    }
+    .statement {
+      padding: 72px 20px;
+    }
+    .work {
+      padding: 0 20px 80px;
+    }
+    .work__card {
+      flex-basis: 272px;
+    }
+    .case {
+      padding: 72px 20px;
+    }
+    .case__img {
+      height: 380px;
+    }
+    .case__facts {
+      gap: 24px;
+    }
+    .services {
+      padding: 72px 20px;
+    }
+    .about {
+      padding: 80px 20px;
+    }
+    .about__img {
+      height: 460px;
+    }
+    .journal {
+      gap: 28px;
+      padding: 56px 20px;
+    }
+    .journal__stories {
+      flex-wrap: nowrap;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .journal__card {
+      flex: 0 0 272px;
+      scroll-snap-align: start;
+    }
+    .journal__controls {
+      display: block;
+    }
+  }
+</style>

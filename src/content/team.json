@@ -1,0 +1,56 @@
+[
+  {
+    "id": "mira-solberg",
+    "order": 1,
+    "name": "Mira Solberg",
+    "position": "Founder & Creative Director",
+    "photo": "0B0YMvv1fWz0Kr7IAiCXmBmqs.jpg",
+    "bio": "Mira founded Noiré in 2021 after a decade in exhibition design in Oslo. She leads identity and exhibition work, and still sets most of the studio's books herself.",
+    "basedIn": "Lisbon"
+  },
+  {
+    "id": "jonas-erde",
+    "order": 2,
+    "name": "Jonas Erde",
+    "position": "Design Director",
+    "photo": "1ipeIkc5MqeQ2PVjJyHEyhiy0.jpg",
+    "bio": "Jonas looks after digital work and the studio's archives. He wrote the taxonomy behind Index of Rooms and keeps every project's index sheet up to date.",
+    "basedIn": "Lisbon"
+  },
+  {
+    "id": "lea-okafor",
+    "order": 3,
+    "name": "Lea Okafor",
+    "position": "Senior Designer",
+    "photo": "TH476zAxaYGnAun1atnwggWjI.jpg",
+    "bio": "Lea is the studio's editorial lead. She designs the catalogues, writes most of the captions, and argues for smaller type than anyone else in the room.",
+    "basedIn": "Lisbon"
+  },
+  {
+    "id": "tomas-vale",
+    "order": 4,
+    "name": "Tomás Vale",
+    "position": "Designer & Typographer",
+    "photo": "qJ5HDiFylMQdqVVd8qZfz0XnMo.jpg",
+    "bio": "Tomás draws the studio's custom alphabets, including the fired stencil face used throughout Baía Baths. He joined from a signpainting workshop in Porto.",
+    "basedIn": "Porto"
+  },
+  {
+    "id": "ida-strom",
+    "order": 5,
+    "name": "Ida Strøm",
+    "position": "Photography Lead",
+    "photo": "1KQRfOV29zDHULzhyONtf0WYZVI.jpg",
+    "bio": "Ida shoots most of the studio's project photography. She prefers available light and has a standing rule against adding a second lamp.",
+    "basedIn": "Copenhagen"
+  },
+  {
+    "id": "nuno-reis",
+    "order": 6,
+    "name": "Nuno Reis",
+    "position": "Production Manager",
+    "photo": "916V9YjDfxlL7bkF3xtPFs3YInY.jpg",
+    "bio": "Nuno runs production, from print proofs to sign installation. He keeps the suppliers honest and the schedules shorter than the clients expect.",
+    "basedIn": "Lisbon"
+  }
+]

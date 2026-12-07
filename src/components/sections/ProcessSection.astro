@@ -1,0 +1,163 @@
+---
+// "How a project runs": image that changes with the active step, and four Process Rows.
+import ProcessRow from "@/components/ui/ProcessRow.astro";
+import Img from "@/components/ui/Img.astro";
+import { processSteps, processImages } from "@/data/site";
+interface Props {
+  withIntro?: boolean; // Services pages show a label and intro text beside the heading
+  headingTag?: "h2" | "p";
+  pad?: "home" | "services" | "service";
+}
+const { withIntro = false, headingTag: H = "h2", pad = "home" } = Astro.props;
+---
+<section class:list={["proc", `proc--${pad}`]} aria-label="Process" data-process>
+  <div class="proc__header">
+    <H class="ts-heading-display-64 t-ts-heading-display-48-b p-ts-heading-display-36 c-text-ink proc__title" data-anim style="--anim-delay:.08s">How a project runs</H>
+    {
+      withIntro && (
+        <div class="proc__intro">
+          <p class="ts-label-muted">Process</p>
+          <p class="ts-body-large">Four steps, one small team and no handoffs between them.</p>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="proc__body">
+    <div class="proc__visual">
+      <div class="proc__images media" aria-hidden="true">
+        {processImages.map((file, i) => (
+          <div class:list={["proc__img", { "is-active": i === 0 }]} data-process-image={i + 1}>
+            <Img file={file} />
+          </div>
+        ))}
+      </div>
+      <p class="ts-body-caption c-text-body proc__caption">Communication, collaboration and clarity are key. We do not leave them to chance.</p>
+    </div>
+    <div class="proc__steps">
+      {processSteps.map((s, i) => (
+        <ProcessRow number={s.number} title={s.title} text={s.text} index={i + 1} active={i === 0} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .proc {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    padding: 100px 64px;
+    background: var(--bg-page);
+  }
+  .proc--service {
+    padding: 120px 64px;
+  }
+  .proc__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .proc__title {
+    max-width: 900px;
+  }
+  .proc--services .proc__title,
+  .proc--service .proc__title {
+    flex: 1;
+  }
+  .proc__intro {
+    width: 360px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .proc__body {
+    display: flex;
+    gap: 64px;
+  }
+  .proc__visual,
+  .proc__steps {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .proc__visual {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .proc__images {
+    height: 520px;
+  }
+  .proc__img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+  .proc__img.is-active {
+    opacity: 1;
+    transform: none;
+  }
+  .proc__caption {
+    max-width: 320px;
+  }
+  .proc__steps {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line-soft);
+    align-self: flex-start;
+  }
+  @media (max-width: 1439.98px) {
+    .proc {
+      gap: 40px;
+      padding: 96px 32px;
+    }
+    .proc--services {
+      padding: 60px 32px;
+    }
+    .proc--service {
+      padding: 96px 40px;
+    }
+    .proc__intro {
+      width: 320px;
+    }
+    .proc__body {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .proc__steps {
+      align-self: stretch;
+    }
+    .proc__images {
+      height: 420px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .proc {
+      padding: 72px 20px;
+    }
+    .proc--services {
+      padding: 40px 20px;
+    }
+    .proc--service {
+      padding: 64px 20px;
+    }
+    .proc__header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+    }
+    .proc__intro {
+      width: 100%;
+    }
+    .proc__body {
+      gap: 32px;
+    }
+    .proc__images {
+      height: 340px;
+    }
+  }
+</style>

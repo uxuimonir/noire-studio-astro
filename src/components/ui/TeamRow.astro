@@ -1,0 +1,80 @@
+---
+// Team Row. Number, name and role. Hover, focus or tap makes the member active and swaps the portrait.
+interface Props {
+  number: string;
+  name: string;
+  position: string;
+  index: number;
+  active?: boolean;
+}
+const { number, name, position, index, active = false } = Astro.props;
+---
+<div class:list={["trow", { "is-active": active }]} data-team-row={index} tabindex="0" role="button" aria-pressed={active ? "true" : "false"}>
+  <p class="ts-body-caption c-text-taupe trow__num">{number}</p>
+  <div class="trow__body">
+    <p class="ts-heading-row-title trow__name">{name}</p>
+    <p class="ts-body-medium c-text-body trow__role">{position}</p>
+  </div>
+</div>
+
+<style>
+  .trow {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line-soft);
+    cursor: pointer;
+    transition: border-color 0.5s var(--ease);
+  }
+  .trow.is-active {
+    border-color: var(--text-ink);
+  }
+  .trow__num {
+    width: 28px;
+    flex: none;
+    padding-top: 22px;
+  }
+  .trow__body {
+    flex: 1;
+    min-width: 0;
+  }
+  .trow__name {
+    color: var(--text-taupe-light);
+    transition: color 0.5s var(--ease);
+  }
+  .trow.is-active .trow__name,
+  .trow:hover .trow__name {
+    color: var(--text-ink);
+  }
+  .trow__role {
+    display: grid;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.6s var(--ease), opacity 0.6s var(--ease), padding 0.6s var(--ease);
+  }
+  .trow.is-active .trow__role {
+    max-height: 80px;
+    opacity: 1;
+    padding: 10px 0 52px;
+  }
+  /* Big names calm down on smaller screens (TeamHover behaviour) */
+  @media (max-width: 1199.98px) {
+    .trow__name {
+      font-size: 44px;
+      line-height: 1.1;
+    }
+    .trow__num {
+      padding-top: 16px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .trow__name {
+      font-size: 32px;
+    }
+    .trow__num {
+      padding-top: 10px;
+    }
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+// Service Detail Row (Services page). Variants: default (image right), image left, stacked on phone.
+import Img from "./Img.astro";
+interface Props {
+  number: string;
+  title: string;
+  summary: string;
+  price: string;
+  image: string;
+  href: string;
+  imageLeft?: boolean;
+  linkLabel?: string;
+}
+const { number, title, summary, price, image, href, imageLeft = false, linkLabel = "View service  →" } = Astro.props;
+---
+<a href={href} class:list={["sdrow", { "sdrow--left": imageLeft }]}>
+  <div class="sdrow__copy">
+    <div class="sdrow__meta">
+      <p class="ts-label-muted">{number}</p>
+      <p class="ts-body-base">{price}</p>
+    </div>
+    <div class="sdrow__heading">
+      <h2 class="ts-heading-display-s c-text-ink">{title}</h2>
+      <p class="ts-body-large" style="text-wrap:pretty">{summary}</p>
+    </div>
+    <p class="ts-label-muted sdrow__link">{linkLabel}</p>
+  </div>
+  <div class="media zoom sdrow__img"><Img file={image} /></div>
+</a>
+
+<style>
+  .sdrow {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .sdrow--left .sdrow__img {
+    order: -1;
+  }
+  .sdrow__copy {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 420px;
+    padding: 4px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .sdrow__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sdrow__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sdrow__link {
+    transition: color 0.25s var(--ease);
+  }
+  .sdrow:hover .sdrow__link {
+    color: var(--text-ink);
+  }
+  .sdrow__img {
+    flex: 1 1 0;
+    height: 420px;
+  }
+  .sdrow:hover .sdrow__img :global(img) {
+    transform: scale(1.02);
+  }
+  @media (max-width: 767.98px) {
+    .sdrow {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+      padding: 32px 0;
+    }
+    .sdrow--left .sdrow__img {
+      order: 0;
+    }
+    .sdrow__copy {
+      height: auto;
+      gap: 20px;
+      width: 100%;
+    }
+    .sdrow__img {
+      flex: none;
+      width: 100%;
+      height: 260px;
+    }
+  }
+</style>

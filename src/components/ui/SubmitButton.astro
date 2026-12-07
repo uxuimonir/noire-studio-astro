@@ -1,0 +1,34 @@
+---
+// Submit Button for the enquiry form. Light on the dark block, soft line color on hover.
+interface Props {
+  label?: string;
+  full?: boolean;
+}
+const { label = "Send enquiry", full = false } = Astro.props;
+---
+<button type="submit" class:list={["submit", { "submit--full": full }]}>
+  <span class="ts-label-eyebrow-wide c-text-ink">{label}</span>
+</button>
+
+<style>
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 40px;
+    background: var(--bg-page);
+    border-radius: var(--radius);
+    width: max-content;
+    transition: background-color 0.3s var(--ease);
+  }
+  .submit:hover {
+    background: var(--line-soft);
+  }
+  .submit--full {
+    width: 100%;
+  }
+  .submit[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+</style>

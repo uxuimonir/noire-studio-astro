@@ -1,0 +1,75 @@
+---
+// Page shell (Framer "NOIRÉ Shell"): head and SEO, skip link, nav, page content,
+// optional Contact CTA, footer and the floating CTA.
+// Inter (with the optical size axis when the package provides it) and Inter Tight, self hosted.
+// If your version of @fontsource-variable/inter ships "opsz.css", import that instead of the default
+// to get the true Inter Display cut on big headings.
+import "@fontsource-variable/inter";
+import "@fontsource-variable/inter-tight";
+import "@/styles/tokens.css";
+import "@/styles/global.css";
+import "@/styles/typography.css";
+import "@/styles/utilities.css";
+import Nav from "@/components/layout/Nav.astro";
+import Footer from "@/components/layout/Footer.astro";
+import ContactCTA from "@/components/layout/ContactCTA.astro";
+import FloatingCTA from "@/components/layout/FloatingCTA.astro";
+import { img } from "@/data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  showContact?: boolean;
+  showFooter?: boolean;
+  showFloatingCta?: boolean;
+}
+const {
+  title,
+  description,
+  image = "E0N7GyHqtGevLvYjdeHTu2M6cFo.jpg",
+  noindex = false,
+  showContact = true,
+  showFooter = true,
+  showFloatingCta = true,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(img(image), Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#faf9f6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {showContact && <ContactCTA />}
+    {showFooter && <Footer />}
+    {showFloatingCta && <FloatingCTA />}
+    <script>
+      import "../scripts/main.ts";
+    </script>
+  </body>
+</html>

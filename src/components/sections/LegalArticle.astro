@@ -1,0 +1,285 @@
+---
+// Legal page body (Privacy, Terms): header, sticky section index and numbered sections.
+import Icon from "@/components/ui/Icon.astro";
+import TextLinkInk from "@/components/ui/TextLinkInk.astro";
+interface Section {
+  heading: string;
+  paragraphs: string[];
+}
+interface Props {
+  title: string;
+  label: string;
+  updated: string;
+  excerpt: string;
+  indexLabel: string;
+  prefix: string;
+  sections: Section[];
+  next: { label: string; href: string };
+}
+const { title, label, updated, excerpt, indexLabel, prefix, sections, next } = Astro.props;
+---
+<article class="legal" aria-label={label}>
+  <div class="legal__content">
+    <header class="legal__header">
+      <div class="legal__titles">
+        <div class="legal__label">
+          <Icon name="scales" color="rgba(17,17,15,0.75)" />
+          <p class="ts-label-muted">Legal</p>
+        </div>
+        <h1 class="ts-heading-display-l c-text-ink" data-text-reveal data-mount>{title}</h1>
+      </div>
+      <div class="legal__intro">
+        <p class="ts-label-muted">{updated}</p>
+        <p class="ts-body-large-muted" style="text-wrap:pretty">{excerpt}</p>
+      </div>
+    </header>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="legal__layout">
+      <aside class="legal__contents">
+        <p class="ts-label-muted legal__index-label">{indexLabel}</p>
+        <div class="rule legal__index-rule" aria-hidden="true"></div>
+        <nav class="sindex" aria-label="Sections" data-section-index>
+          <div class="sindex__list no-scrollbar" data-strip>
+            {
+              sections.map((s, i) => (
+                <button type="button" class="sindex__btn" data-target={`${prefix}-${i + 1}`}>
+                  <span class="sindex__no">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="sindex__label">{s.heading}</span>
+                  <svg class="sindex__arrow" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
+                  </svg>
+                </button>
+              ))
+            }
+          </div>
+        </nav>
+      </aside>
+      <div class="legal__body">
+        {
+          sections.map((s, i) => (
+            <section class="legal__section" id={`${prefix}-${i + 1}`}>
+              <h2 class="ts-heading-h2 c-text-ink">{s.heading}</h2>
+              {s.paragraphs.map((p) => (
+                <p class="ts-body-large" style="text-wrap:pretty">{p}</p>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+    <footer class="legal__footer">
+      <TextLinkInk label={`${next.label} →`} href={next.href} />
+    </footer>
+  </div>
+</article>
+
+<style>
+  .legal {
+    display: flex;
+    justify-content: center;
+    padding: 180px 64px 80px;
+    background: var(--bg-page);
+  }
+  .legal__content {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    width: 100%;
+    max-width: 1312px;
+  }
+  .legal__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .legal__titles {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .legal__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .legal__intro {
+    width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .legal__layout {
+    display: flex;
+    gap: 96px;
+    align-items: flex-start;
+  }
+  .legal__contents {
+    position: sticky;
+    top: 120px;
+    z-index: 5;
+    width: 280px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .legal__body {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .legal__section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-margin-top: 120px;
+  }
+  .legal__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 40px;
+  }
+
+  /* Section index: vertical list on desktop */
+  .sindex__list {
+    display: flex;
+    flex-direction: column;
+  }
+  .sindex__btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 11px 0;
+    text-align: left;
+    color: var(--text-taupe);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    transition: color 0.35s ease, opacity 0.35s ease;
+  }
+  .sindex__btn:hover {
+    color: var(--text-ink);
+    opacity: 0.8;
+  }
+  .sindex__btn.is-active {
+    color: var(--text-ink);
+    opacity: 1;
+  }
+  .sindex__no {
+    width: 22px;
+    flex: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+  .sindex__label {
+    flex: 1;
+    transition: transform 0.35s var(--ease);
+  }
+  .sindex__btn.is-active .sindex__label {
+    font-weight: 500;
+    transform: translateX(4px);
+  }
+  .sindex__arrow {
+    flex: none;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.35s ease, transform 0.35s var(--ease);
+  }
+  .sindex__btn.is-active .sindex__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 1439.98px) {
+    .legal {
+      padding: 120px 40px 80px;
+    }
+    .legal__content {
+      gap: 24px;
+    }
+    .legal__header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .legal__intro {
+      width: 100%;
+    }
+    .legal__layout {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+    }
+    .legal__contents {
+      top: 72px;
+      width: 100%;
+      gap: 0;
+      padding: 10px 0;
+      background: var(--bg-page);
+    }
+    .legal__index-label,
+    .legal__index-rule {
+      display: none;
+    }
+    .legal__body {
+      gap: 30px;
+    }
+    .legal__section {
+      scroll-margin-top: 150px;
+    }
+    /* Section index: horizontal chips on tablet and phone */
+    .sindex__list {
+      flex-direction: row;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+    .sindex__btn {
+      flex: none;
+      width: auto;
+      height: 36px;
+      gap: 8px;
+      padding: 0 14px;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      box-shadow: inset 0 0 0 1px rgba(17, 17, 15, 0.14);
+    }
+    .sindex__btn.is-active {
+      color: var(--text-on-dark);
+      background: var(--text-ink);
+      box-shadow: none;
+    }
+    .sindex__btn.is-active .sindex__label {
+      font-weight: 400;
+      transform: none;
+    }
+    .sindex__no {
+      width: auto;
+      font-size: 11px;
+    }
+    .sindex__arrow {
+      display: none;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .legal {
+      padding: 112px 20px 56px;
+    }
+    .legal__content {
+      gap: 16px;
+    }
+    .legal__contents {
+      top: 64px;
+    }
+    .legal__body {
+      gap: 24px;
+    }
+  }
+</style>

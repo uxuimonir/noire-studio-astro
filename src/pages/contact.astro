@@ -1,0 +1,134 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import FormField from "@/components/ui/FormField.astro";
+import SubmitButton from "@/components/ui/SubmitButton.astro";
+import ContactDetailRow from "@/components/ui/ContactDetailRow.astro";
+import Img from "@/components/ui/Img.astro";
+import { site } from "@/data/site";
+
+// Paste your form service URL here (Formspree, Basin, Netlify Forms...) to receive enquiries.
+// Leave it empty and the form opens the visitor's email app instead.
+const FORM_ENDPOINT = "";
+---
+<BaseLayout
+  title="Contact | Noiré"
+  description="Start a project with Noiré. Tell us about the work, the timeline and the material."
+  image="MYtYtwJWr81SIV8X9AjpU7zQ0.jpg"
+  showContact={false}
+>
+  <PageHero
+    image="i4FD4O8QCnnf9aSRxq0CyKtfME.jpg"
+    label="Contact"
+    icon="chat"
+    titleStyle="l"
+    scrim="40"
+    title={"Let’s talk about\nwhat you’re making."}
+    lede="A real person reads every message, usually the founder, and replies within two working days."
+  />
+
+  <section class="contact" aria-label="Contact and enquiry form" data-dark>
+    <form class="contact__form" data-enquiry data-endpoint={FORM_ENDPOINT || undefined} data-mailto={site.email} data-anim style="--anim-delay:.08s">
+      <h2 class="sr-only">Enquiry form</h2>
+      <FormField label="Your name" name="ct-name" placeholder="Mira Solberg" autocomplete="name" />
+      <FormField label="Email" name="ct-email" type="email" placeholder="you@studio.com" autocomplete="email" />
+      <FormField
+        label="Project type"
+        name="project-type"
+        type="select"
+        options={["Identity", "Exhibition", "Editorial / book", "Spatial", "Digital", "Art direction", "Something else"]}
+      />
+      <FormField
+        label="Budget"
+        name="budget"
+        type="select"
+        required={false}
+        options={["Under €15k", "€15k – €40k", "€40k – €80k", "€80k +", "Not sure yet"]}
+      />
+      <FormField label="About the project" name="ct-msg" type="textarea" placeholder="What are you making, and when does it need to exist?" />
+      <div class="contact__submit">
+        <SubmitButton label="Send enquiry" />
+        <p class="ts-body-small c-text-muted-inverse" data-form-status role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="contact__studio" data-anim style="--anim-delay:.16s">
+      <div class="media contact__img" data-reveal>
+        <Img file="TnuQQW94x67sEQmUxU07ItsY.jpg" alt="Empty gallery room in soft natural light" />
+      </div>
+      <dl class="contact__details">
+        <ContactDetailRow label="Email" value={site.email} href={`mailto:${site.email}`} />
+        <ContactDetailRow label="Availability" value={site.bookingLong} />
+        <ContactDetailRow label="Location" value="Lisbon, Portugal" />
+        <ContactDetailRow label="Reply time" value="Within two working days" />
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: flex;
+    gap: 80px;
+    padding: 96px 64px 120px;
+    background: var(--bg-black);
+  }
+  .contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 672px;
+    flex: none;
+  }
+  .contact__submit {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .contact__studio {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .contact__img {
+    height: 320px;
+  }
+  .contact__details {
+    border-top: 1px solid var(--line-strong);
+  }
+  @media (max-width: 1439.98px) {
+    .contact {
+      flex-direction: column;
+      gap: 40px;
+      padding: 64px 32px 96px;
+    }
+    .contact__form {
+      width: 672px;
+      max-width: 100%;
+    }
+    .contact__img {
+      height: 300px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .contact {
+      gap: 28px;
+      padding: 48px 20px 80px;
+    }
+    .contact__form {
+      width: 100%;
+    }
+    .contact__submit :global(.submit) {
+      width: 100%;
+    }
+    .contact__submit {
+      align-items: stretch;
+    }
+    .contact__img {
+      height: 240px;
+    }
+  }
+</style>

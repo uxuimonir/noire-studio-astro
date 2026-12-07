@@ -1,0 +1,204 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import Img from "@/components/ui/Img.astro";
+import TeamRow from "@/components/ui/TeamRow.astro";
+import TeamPreview from "@/components/ui/TeamPreview.astro";
+import StatsSection from "@/components/sections/StatsSection.astro";
+import TestimonialSection from "@/components/sections/TestimonialSection.astro";
+
+const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.order);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+<BaseLayout
+  title="About | Noiré"
+  description="An independent studio for art direction, identity and spatial design, founded in Lisbon in 2021."
+  image="lBkvKjx9BBpEvtKaCQF2g8gYd3Q.jpg"
+>
+  <PageHero
+    image="8JYzEcpVx22np2rYv1zx60MuyhQ.jpg"
+    title={"A small studio for work\nmade, not assembled."}
+    lede="Founded in Lisbon in 2021 after a decade designing exhibitions and books for cultural institutions."
+  />
+
+  <section class="profile" aria-label="Studio profile">
+    <div class="profile__row" data-anim style="--anim-delay:.08s">
+      <div class="profile__copy">
+        <h2 class="ts-heading-display-m c-text-ink">We start from the material.</h2>
+        <p class="ts-body-large" style="text-wrap:pretty">
+          We work with museums, publishers, architects and makers, usually on projects where the material matters as much as the message: a stone, a glaze, a sheet of paper, a room.
+        </p>
+        <p class="ts-body-large" style="text-wrap:pretty">
+          The studio is small on purpose. Every project is led by Mira Solberg from first meeting to the last sign installed.
+        </p>
+      </div>
+      <figure class="profile__media">
+        <div class="media zoom profile__img" data-reveal>
+          <Img file="lLlJrrASUIWe2pDULHsiVGIZlj0.jpg" alt="Quiet studio room with a chair by the window" />
+        </div>
+        <figcaption class="ts-body-base-muted" style="text-wrap:pretty">The studio chair, Lisbon. We prefer to show the room rather than ourselves.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <StatsSection bottom="64px" />
+
+  <section class="team" aria-label="Team">
+    <div class="team__w" data-anim style="--anim-delay:.08s">
+      <div class="team__head">
+        <p class="ts-label-ink">The studio</p>
+        <h2 class="ts-heading-h1">Six people, one table</h2>
+        <p class="ts-body-large-muted team__intro">Everyone here works on the work. There is no account layer between you and the person drawing.</p>
+      </div>
+      <div class="team__split" data-team>
+        <div class="team__list">
+          {team.map((m, i) => <TeamRow number={pad(i + 1)} name={m.data.name} position={m.data.position} index={i + 1} active={i === 0} />)}
+        </div>
+        <div class="team__preview">
+          {
+            team.map((m, i) => (
+              <TeamPreview
+                name={m.data.name}
+                position={m.data.position}
+                basedIn={m.data.basedIn}
+                bio={m.data.bio}
+                photo={m.data.photo}
+                index={i + 1}
+                active={i === 0}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <TestimonialSection />
+</BaseLayout>
+
+<style>
+  .profile {
+    display: flex;
+    flex-direction: column;
+    padding: 80px 64px;
+    background: var(--bg-page);
+  }
+  .profile__row {
+    display: flex;
+    gap: 80px;
+  }
+  .profile__copy,
+  .profile__media {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .profile__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .profile__media {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .profile__img {
+    height: 520px;
+  }
+  .team {
+    display: flex;
+    justify-content: center;
+    padding: 64px 48px;
+  }
+  .team__w {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    width: 100%;
+    max-width: 1760px;
+  }
+  .team__head {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 820px;
+  }
+  .team__intro {
+    max-width: 84%;
+  }
+  .team__split {
+    display: flex;
+    gap: 100px;
+    align-items: flex-start;
+  }
+  .team__list {
+    flex: 1 1 0;
+    min-width: 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .team__preview {
+    position: sticky;
+    top: 120px;
+    width: 440px;
+    height: 667px;
+    flex: none;
+  }
+  @media (max-width: 1439.98px) {
+    .profile {
+      padding: 88px 40px;
+    }
+    .profile__row {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .profile__img {
+      height: 440px;
+    }
+    .team {
+      padding: 88px 32px;
+    }
+    .team__w {
+      gap: 40px;
+    }
+    .team__split {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .team__list {
+      width: 100%;
+    }
+    .team__preview {
+      position: relative;
+      top: auto;
+      width: 100%;
+      height: 644px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .profile {
+      padding: 56px 20px;
+    }
+    .profile__row {
+      gap: 28px;
+    }
+    .profile__img {
+      height: 360px;
+    }
+    .team {
+      padding: 56px 16px;
+    }
+    .team__w {
+      gap: 28px;
+    }
+    .team__split {
+      gap: 32px;
+    }
+    .team__intro {
+      max-width: none;
+    }
+    .team__preview {
+      height: 760px;
+    }
+  }
+</style>

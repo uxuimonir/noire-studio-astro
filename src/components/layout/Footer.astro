@@ -1,0 +1,163 @@
+---
+// Footer. Brand, page links, elsewhere links, a giant wordmark with the fluid hover effect, and the legal row.
+import { site, footerPages, footerElsewhere, legalLinks } from "@/data/site";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<footer class="footer" data-dark>
+  <div class="footer__top">
+    <div class="footer__brand" data-anim>
+      <p class="ts-footer-descriptor c-text-on-dark-60 footer__desc">{site.descriptor}</p>
+      <a href={`mailto:${site.email}`} class="ts-footer-email c-text-on-dark footer__email">{site.email}</a>
+    </div>
+    <nav class="footer__col" aria-label="Pages" data-anim style="--anim-delay:.12s">
+      <p class="ts-footer-column c-text-on-dark-60 footer__head">Pages</p>
+      {footerPages.map((l) => (
+        <a href={l.href} class="ts-footer-link c-text-on-dark footer__link" aria-current={path === l.href ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <nav class="footer__col" aria-label="Elsewhere" data-anim style="--anim-delay:.24s">
+      <p class="ts-footer-column c-text-on-dark-60 footer__head">Elsewhere</p>
+      {footerElsewhere.map((l) => (
+        <a href={l.href} class="ts-footer-link c-text-on-dark footer__link" target="_blank" rel="noopener noreferrer">{l.label}<span class="sr-only"> (opens in a new tab)</span></a>
+      ))}
+    </nav>
+  </div>
+
+  <div class="footer__mark">
+    <a href="/" class="footer__word" data-fluid-text data-text-reveal aria-label="Noiré, back to home">{site.wordmark}</a>
+  </div>
+
+  <div class="footer__legal" data-anim style="--anim-delay:.5s">
+    <p class="ts-footer-note c-text-on-dark-60 footer__note">{site.footerNote}</p>
+    <nav class="footer__legal-links" aria-label="Legal">
+      {legalLinks.map((l) => (
+        <a href={l.href} class="ts-footer-note link-legal">{l.label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    background: var(--text-ink);
+    border-top: 1px solid var(--line-on-dark-18);
+    padding: 112px 48px;
+    overflow: clip;
+  }
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px 48px;
+  }
+  .footer__brand {
+    flex: 2 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 280px;
+  }
+  .footer__desc {
+    max-width: 420px;
+    text-wrap: pretty;
+  }
+  .footer__email {
+    width: max-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    transition: opacity 0.25s var(--ease);
+  }
+  .footer__email:hover {
+    opacity: 0.7;
+  }
+  .footer__col {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 140px;
+  }
+  .footer__head {
+    padding-bottom: 10px;
+  }
+  .footer__link {
+    width: max-content;
+    transition: opacity 0.25s var(--ease);
+  }
+  .footer__link:hover {
+    opacity: 0.6;
+  }
+  .footer__mark {
+    display: flex;
+    justify-content: center;
+    padding-top: 96px;
+    overflow: clip;
+  }
+  .footer__word {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 430px;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: var(--text-on-dark);
+    white-space: nowrap;
+  }
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-on-dark-18);
+  }
+  .footer__legal-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  @media (max-width: 1439.98px) {
+    .footer {
+      padding: 88px 32px 112px;
+    }
+    .footer__brand {
+      flex-basis: 100%;
+    }
+    .footer__mark {
+      padding-top: 88px;
+    }
+    .footer__word {
+      font-size: 200px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .footer {
+      padding: 56px 16px 112px;
+    }
+    .footer__top {
+      gap: 48px 24px;
+    }
+    .footer__brand {
+      min-width: 0;
+    }
+    .footer__col {
+      flex: 0 0 45%;
+      min-width: 0;
+    }
+    .footer__mark {
+      padding-top: 40px;
+    }
+    .footer__word {
+      font-size: 80px;
+    }
+    .footer__legal {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .footer__legal-links {
+      gap: 14px;
+    }
+  }
+</style>

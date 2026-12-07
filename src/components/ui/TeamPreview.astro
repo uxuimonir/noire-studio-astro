@@ -1,0 +1,61 @@
+---
+// Team Preview. Portrait, role, city and bio of the active team member.
+import Img from "./Img.astro";
+interface Props {
+  name: string;
+  position: string;
+  basedIn: string;
+  bio: string;
+  photo: string;
+  index: number;
+  active?: boolean;
+}
+const { name, position, basedIn, bio, photo, index, active = false } = Astro.props;
+---
+<div class:list={["tprev", { "is-active": active }]} data-team-preview={index} aria-hidden={active ? "false" : "true"}>
+  <div class="media tprev__img"><Img file={photo} alt={`Portrait of ${name}`} /></div>
+  <div class="tprev__meta">
+    <p class="ts-label-ink">{position}</p>
+    <p class="ts-label-muted">{basedIn}</p>
+  </div>
+  <p class="ts-body-medium c-text-body">{bio}</p>
+</div>
+
+<style>
+  .tprev {
+    position: absolute;
+    inset: 0 0 auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+  }
+  .tprev.is-active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .tprev__img {
+    height: 540px;
+  }
+  .tprev__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  @media (max-width: 1439.98px) {
+    .tprev__img {
+      height: 500px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .tprev__img {
+      height: 520px;
+    }
+  }
+</style>

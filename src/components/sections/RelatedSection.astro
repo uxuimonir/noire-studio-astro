@@ -1,0 +1,81 @@
+---
+// "More from ..." row of three Blog Cards. Swipes sideways on tablet and phone.
+import BlogCard from "@/components/ui/BlogCard.astro";
+import CarouselControls from "./CarouselControls.astro";
+interface Item {
+  title: string;
+  eyebrow: string;
+  meta: string;
+  description: string;
+  image: string;
+  href: string;
+}
+interface Props {
+  heading: string;
+  label: string;
+  items: Item[];
+}
+const { heading, label, items } = Astro.props;
+---
+<section class="rel" aria-label={label} data-carousel>
+  <div class="rel__w" data-anim style="--anim-delay:.08s">
+    <h2 class="ts-heading-h2">{heading}</h2>
+    <div class="rel__grid no-scrollbar" data-carousel-track>
+      {
+        items.map((it) => (
+          <div class="rel__item">
+            <BlogCard {...it} />
+          </div>
+        ))
+      }
+    </div>
+    <CarouselControls />
+  </div>
+</section>
+
+<style>
+  .rel {
+    display: flex;
+    justify-content: center;
+    padding: 48px 48px 80px;
+    border-top: 1px solid var(--line-subtle);
+  }
+  .rel__w {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    max-width: 1400px;
+  }
+  .rel__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  @media (max-width: 1439.98px) {
+    .rel {
+      padding: 56px 32px 88px;
+    }
+    .rel__grid {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .rel__item {
+      flex: 0 0 340px;
+      scroll-snap-align: start;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .rel {
+      padding: 56px 16px;
+    }
+    .rel__w {
+      gap: 28px;
+    }
+    .rel__item {
+      flex-basis: 272px;
+    }
+  }
+</style>

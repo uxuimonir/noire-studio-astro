@@ -1,0 +1,54 @@
+---
+// Project Card Wide (Work grid). Landscape image, category, year, title and short description.
+import Img from "./Img.astro";
+interface Props {
+  title: string;
+  category: string;
+  year: string;
+  description: string;
+  image: string;
+  alt?: string;
+  href: string;
+  headingTag?: "h2" | "h3";
+}
+const { title, category, year, description, image, alt = "", href, headingTag: H = "h2" } = Astro.props;
+---
+<a href={href} class="wcard lift">
+  <div class="media zoom wcard__img"><Img file={image} alt={alt} /></div>
+  <div class="wcard__meta">
+    <p class="ts-label-ink">{category}</p>
+    <p class="ts-label-muted">{year}</p>
+  </div>
+  <H class="ts-heading-h2">{title}</H>
+  <p class="ts-body-base-muted">{description}</p>
+</a>
+
+<style>
+  .wcard {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+  }
+  .wcard__img {
+    height: 480px;
+  }
+  .wcard:hover .wcard__img :global(img) {
+    transform: scale(1.02);
+  }
+  .wcard__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  @media (max-width: 1439.98px) {
+    .wcard__img {
+      height: 380px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .wcard__img {
+      height: 300px;
+    }
+  }
+</style>

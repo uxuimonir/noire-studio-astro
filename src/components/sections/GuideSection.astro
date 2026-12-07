@@ -1,0 +1,51 @@
+---
+// Section wrapper for the Style Guide and Components pages.
+interface Props {
+  num: string;
+  title: string;
+  desc: string;
+  id?: string;
+}
+const { num, title, desc, id } = Astro.props;
+---
+<section class="gsec" id={id} aria-labelledby={`${id}-t`}>
+  <div class="gsec__head">
+    <p class="ts-label-muted">{num}&nbsp; {title.toUpperCase()}</p>
+    <h2 class="sr-only" id={`${id}-t`}>{title}</h2>
+    <p class="ts-body-large-muted gsec__desc">{desc}</p>
+  </div>
+  <div class="gsec__content"><slot /></div>
+</section>
+
+<style>
+  .gsec {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 96px 80px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .gsec__head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .gsec__desc {
+    max-width: 760px;
+  }
+  .gsec__content {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  @media (max-width: 1439.98px) {
+    .gsec {
+      padding: 72px 32px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .gsec {
+      padding: 56px 20px;
+    }
+  }
+</style>

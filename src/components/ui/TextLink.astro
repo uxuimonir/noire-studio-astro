@@ -1,0 +1,40 @@
+---
+// Text Link. Underlined label with an arrow. Variants: Dark and Light.
+interface Props {
+  label: string;
+  href: string;
+  variant?: "dark" | "light";
+  class?: string;
+}
+const { label, href, variant = "dark", class: cls = "" } = Astro.props;
+---
+<a href={href} class:list={["tlink", `tlink--${variant}`, cls]}>
+  <span class="ts-label-12">{label}</span>
+  <span class="ts-label-12-b tlink__arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .tlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--text-ink);
+    width: max-content;
+  }
+  .tlink span {
+    color: var(--text-ink);
+  }
+  .tlink--light {
+    border-color: var(--bg-page);
+  }
+  .tlink--light span {
+    color: var(--bg-page);
+  }
+  .tlink__arrow {
+    transition: transform 0.35s var(--ease);
+  }
+  .tlink:hover .tlink__arrow {
+    transform: translateX(4px);
+  }
+</style>

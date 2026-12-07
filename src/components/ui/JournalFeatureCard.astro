@@ -1,0 +1,77 @@
+---
+// Journal Feature Card (latest entry on the Journal page).
+import Img from "./Img.astro";
+interface Props {
+  title: string;
+  category: string;
+  excerpt: string;
+  author: string;
+  date: string;
+  image: string;
+  href: string;
+}
+const { title, category, excerpt, author, date, image, href } = Astro.props;
+---
+<a href={href} class="fcard lift">
+  <div class="media zoom fcard__img"><Img file={image} alt="" /></div>
+  <div class="fcard__content">
+    <p class="ts-label-ink">{category}</p>
+    <h2 class="ts-heading-h1">{title}</h2>
+    <p class="ts-body-large-muted">{excerpt}</p>
+    <div class="fcard__meta">
+      <p class="ts-body-small">{author}</p>
+      <p class="ts-body-small">{date}</p>
+    </div>
+  </div>
+</a>
+
+<style>
+  .fcard {
+    display: flex;
+    flex-direction: row;
+    gap: 48px;
+    width: 100%;
+  }
+  .fcard__img {
+    width: 760px;
+    max-width: 58%;
+    height: 440px;
+    flex: none;
+  }
+  .fcard__content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+  .fcard__meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 8px;
+  }
+  @media (max-width: 1439.98px) {
+    .fcard {
+      flex-direction: column;
+      gap: 28px;
+    }
+    .fcard__img {
+      width: 100%;
+      max-width: none;
+      height: 360px;
+    }
+    .fcard__content {
+      padding-top: 0;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .fcard {
+      gap: 20px;
+    }
+    .fcard__img {
+      height: 260px;
+    }
+  }
+</style>

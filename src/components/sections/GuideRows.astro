@@ -1,0 +1,42 @@
+---
+// Label and value rows used for written rules in the Style Guide.
+interface Props {
+  rows: [string, string][];
+}
+const { rows } = Astro.props;
+---
+<dl class="grows">
+  {
+    rows.map(([k, v]) => (
+      <div class="grows__row">
+        <dt class="ts-body-small-ink grows__k">{k}</dt>
+        <dd class="ts-body-base-muted grows__v">{v}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .grows__row {
+    display: flex;
+    gap: 40px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .grows__k {
+    width: 260px;
+    flex: none;
+  }
+  .grows__v {
+    flex: 1;
+  }
+  @media (max-width: 767.98px) {
+    .grows__row {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .grows__k {
+      width: auto;
+    }
+  }
+</style>

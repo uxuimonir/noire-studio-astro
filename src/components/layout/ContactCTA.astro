@@ -1,0 +1,129 @@
+---
+// Contact CTA. Photo with a dark scrim, booking status, statement, button and email.
+import Button from "@/components/ui/Button.astro";
+import Img from "@/components/ui/Img.astro";
+import { site } from "@/data/site";
+interface Props {
+  eyebrow?: string;
+  statement?: string;
+  buttonLabel?: string;
+  buttonHref?: string;
+  image?: string;
+}
+const {
+  eyebrow = site.bookingLong,
+  statement = "Have something that should last?",
+  buttonLabel = "Start a project  →",
+  buttonHref = "/contact",
+  image = "f1wLystiRO1m6T5iXlmMgdUdhwE.jpg",
+} = Astro.props;
+---
+<section class="cta" aria-label="Start a project" data-dark>
+  <Img file={image} />
+  <div class="cta__scrim" aria-hidden="true"></div>
+  <div class="cta__eyebrow" data-anim>
+    <span class="pulse-dot cta__dot" aria-hidden="true"></span>
+    <p class="ts-cta-eyebrow c-text-stone">{eyebrow}</p>
+  </div>
+  <div class="cta__row">
+    <h2 class="ts-heading-display-l-inverse t-ts-heading-display-l p-ts-heading-display-l c-bg-page cta__statement" data-text-reveal>{statement}</h2>
+    <div class="cta__btn" data-anim style="--anim-delay:.2s">
+      <Button label={buttonLabel} href={buttonHref} variant="light" class="cta__button" />
+    </div>
+  </div>
+  <div class="cta__email" data-anim style="--anim-delay:.3s">
+    <p class="ts-cta-meta c-text-stone">Or write directly</p>
+    <a href={`mailto:${site.email}`} class="ts-heading-display-s t-ts-heading-display-42 p-ts-heading-title-30 c-bg-page link-email">{site.email}</a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    padding: 150px 64px 110px;
+    border-top: 1px solid var(--text-ink);
+    background: var(--bg-dark);
+  }
+  .cta > :global(img) {
+    z-index: -2;
+  }
+  .cta__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--overlay-ink-68);
+  }
+  .cta__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 56px;
+  }
+  .cta__dot {
+    background: var(--bg-page);
+  }
+  .cta__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 56px;
+  }
+  .cta__statement {
+    flex: 1;
+    max-width: 1100px;
+    text-align: left;
+    color: var(--bg-page);
+  }
+  .cta__btn {
+    padding-left: 56px;
+    flex: none;
+  }
+  .cta__email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 40px;
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-page-40);
+  }
+  .link-email {
+    color: var(--bg-page);
+    overflow-wrap: anywhere;
+    transition: opacity 0.25s var(--ease);
+  }
+  .link-email:hover {
+    opacity: 0.7;
+  }
+  @media (max-width: 1439.98px) {
+    .cta {
+      padding: 110px 32px 90px;
+    }
+    .cta__row {
+      gap: 40px;
+    }
+    .cta__email {
+      margin-top: 48px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .cta {
+      padding: 88px 20px 72px;
+    }
+    .cta__row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 40px;
+    }
+    .cta__btn {
+      padding-left: 0;
+    }
+    .cta__btn :global(.cta__button) {
+      width: 100%;
+    }
+  }
+</style>

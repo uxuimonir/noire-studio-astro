@@ -1,0 +1,193 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import DetailHeader from "@/components/sections/DetailHeader.astro";
+import DetailCell from "@/components/ui/DetailCell.astro";
+import GalleryPlate from "@/components/ui/GalleryPlate.astro";
+import RelatedSection from "@/components/sections/RelatedSection.astro";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project, projects } }));
+}
+
+const { project, projects } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const plates = (await getCollection("gallery"))
+  .filter((g) => g.data.project === project.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 6);
+const related = projects
+  .filter((x) => x.id !== project.id)
+  .slice(0, 3)
+  .map((x) => ({
+    title: x.data.title,
+    eyebrow: x.data.category,
+    meta: x.data.year,
+    description: x.data.summary,
+    image: x.data.thumbnail,
+    href: `/work/${x.id}`,
+  }));
+---
+<BaseLayout title={p.seoTitle} description={p.seoDescription} image={p.cover}>
+  <DetailHeader image={p.cover} eyebrow={p.category} meta={p.year} title={p.title} intro={p.thesis} introMax="820px" wrapMax="1200px" />
+
+  <section class="facts" aria-label="Project facts">
+    <dl class="facts__grid" data-anim style="--anim-delay:.08s">
+      <DetailCell label="Client" value={p.client} />
+      <DetailCell label="Discipline" value={p.discipline} />
+      <DetailCell label="Location" value={p.location} />
+      <DetailCell label="Role" value={p.role} />
+    </dl>
+  </section>
+
+  <article class="story" aria-label="Project story">
+    <div class="rich story__w" data-anim style="--anim-delay:.08s">
+      <p>{p.summary}</p>
+      <Content />
+    </div>
+  </article>
+
+  {
+    plates.length > 0 && (
+      <section class="gallery" aria-label="Project gallery">
+        <div class="gallery__grid" data-anim style="--anim-delay:.08s">
+          {plates.map((g) => (
+            <GalleryPlate image={g.data.image} alt={g.data.alt} caption={g.data.caption} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="credits" aria-label="Credits">
+    <div class="credits__w" data-anim style="--anim-delay:.08s">
+      <dl class="credits__grid">
+        <DetailCell label="Deliverables" value={p.deliverables} />
+        <DetailCell label="Team" value={p.team} />
+        <DetailCell label="Credits" value={p.credits} />
+      </dl>
+      {
+        p.outcome && (
+          <div class="credits__outcome">
+            <p class="ts-label-muted">Outcome</p>
+            <p class="ts-body-large">{p.outcome}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <RelatedSection heading="More from the archive" label="Related projects" items={related} />
+</BaseLayout>
+
+<style>
+  .facts,
+  .story,
+  .gallery,
+  .credits {
+    display: flex;
+    justify-content: center;
+    padding-inline: 48px;
+  }
+  .facts {
+    padding-top: 72px;
+  }
+  .facts__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1400px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-subtle);
+  }
+  .story {
+    padding-block: 88px;
+  }
+  .story__w {
+    width: 100%;
+    max-width: 760px;
+  }
+  .gallery {
+    padding-bottom: 96px;
+  }
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    width: 100%;
+    max-width: 1400px;
+  }
+  .credits {
+    padding-bottom: 96px;
+  }
+  .credits__w {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .credits__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-subtle);
+  }
+  .credits__outcome {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 820px;
+    padding-top: 40px;
+  }
+  @media (max-width: 1439.98px) {
+    .facts,
+    .story,
+    .gallery,
+    .credits {
+      padding-inline: 32px;
+    }
+    .facts {
+      padding-top: 56px;
+    }
+    .facts__grid,
+    .credits__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .story {
+      padding-block: 64px;
+    }
+    .gallery,
+    .credits {
+      padding-bottom: 72px;
+    }
+    .gallery__grid {
+      gap: 32px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .facts,
+    .story,
+    .gallery,
+    .credits {
+      padding-inline: 16px;
+    }
+    .facts__grid,
+    .credits__grid,
+    .gallery__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .story {
+      padding-block: 56px;
+    }
+    .gallery,
+    .credits {
+      padding-bottom: 56px;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+// Author Card. Portrait, name and role, used under journal articles.
+import { img } from "@/data/site";
+interface Props {
+  name: string;
+  role: string;
+  image: string;
+  alt?: string;
+}
+const { name, role, image, alt = "" } = Astro.props;
+---
+<aside class="acard" aria-label="About the author">
+  <img class="acard__img" src={img(image)} alt={alt} width="72" height="72" loading="lazy" />
+  <div class="acard__text">
+    <h3 class="ts-heading-h3">{name}</h3>
+    <p class="ts-body-base-muted">{role}</p>
+  </div>
+</aside>
+
+<style>
+  .acard {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+  .acard__img {
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    object-fit: cover;
+    flex: none;
+    background: var(--line-soft);
+  }
+  .acard__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+</style>

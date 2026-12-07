@@ -1,0 +1,203 @@
+---
+// Nav. Desktop: two links, centred wordmark, three links. Tablet: wordmark and links.
+// Phone: wordmark and a Menu button that opens a full screen drawer.
+import { site, primaryNav, mobileNav } from "@/data/site";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
+const left = primaryNav.slice(0, 2);
+const right = primaryNav.slice(2);
+---
+<header class="nav" data-nav>
+  <div class="nav__bar">
+    <nav class="nav__left" aria-label="Primary">
+      {left.map((l) => (
+        <a href={l.href} class="ts-label-ink link-nav" aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <a href="/" class="ts-heading-h3 nav__wordmark" aria-label="Noiré, home">{site.wordmark}</a>
+    <nav class="nav__right" aria-label="Secondary">
+      {left.map((l) => (
+        <a href={l.href} class="ts-label-ink link-nav nav__tablet-only" aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+      {right.map((l) => (
+        <a href={l.href} class="ts-label-ink link-nav" aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <button type="button" class="nav__menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer" aria-haspopup="menu" data-menu-open>
+      <span class="ts-label-ink">Menu</span>
+      <span class="nav__bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="drawer" id="nav-drawer" aria-label="Menu" hidden data-drawer>
+    <button type="button" class="drawer__close" aria-label="Close menu" data-menu-close>
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <nav class="drawer__links" aria-label="Mobile">
+      {mobileNav.map((l, i) => (
+        <a href={l.href} class="drawer__link" style={`--anim-delay:${0.15 + i * 0.05}s`} aria-current={isCurrent(l.href) ? "page" : undefined}>
+          <span class="ts-label-inverse-muted drawer__no">{String(i + 1).padStart(2, "0")}</span>
+          <span class="ts-heading-display-s c-text-white">{l.label}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="drawer__foot">
+      <p class="ts-body-base-inverse-muted">{site.status}</p>
+      <a href={`mailto:${site.email}`} class="ts-body-large c-text-white">{site.email}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+  }
+  .nav__bar {
+    position: relative;
+    z-index: 2;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 64px;
+    background: var(--text-white-90);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-ink-8);
+    transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .nav__left,
+  .nav__right {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .nav__right {
+    justify-content: flex-end;
+  }
+  .nav__wordmark {
+    color: var(--text-ink);
+    transition: color 0.22s var(--ease);
+  }
+  .nav__wordmark:hover {
+    color: var(--text-soft);
+  }
+  .nav__tablet-only,
+  .nav__menu {
+    display: none;
+  }
+  .nav__menu {
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+  }
+  .nav__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav__bars span {
+    width: 20px;
+    height: 2px;
+    background: var(--bg-black);
+  }
+
+  .drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 20px 32px;
+    background: var(--bg-black);
+    overflow-y: auto;
+  }
+  .drawer[hidden] {
+    display: none;
+  }
+  .drawer__links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 48px;
+  }
+  .drawer__link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-dark);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s var(--ease) var(--anim-delay), transform 0.6s var(--ease) var(--anim-delay);
+  }
+  .drawer.is-open .drawer__link {
+    opacity: 1;
+    transform: none;
+  }
+  .drawer__no {
+    width: 28px;
+    flex: none;
+  }
+  .drawer__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 24px;
+  }
+  .drawer__close {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+  }
+  .drawer__close span {
+    position: absolute;
+    left: 11px;
+    top: 21px;
+    width: 22px;
+    height: 2px;
+    background: var(--bg-page);
+    transform: rotate(45deg);
+  }
+  .drawer__close span + span {
+    transform: rotate(-45deg);
+  }
+
+  @media (max-width: 1439.98px) {
+    .nav__bar {
+      padding: 0 40px;
+    }
+    .nav__left {
+      display: none;
+    }
+    .nav__tablet-only {
+      display: inline;
+    }
+    .nav__wordmark {
+      order: -1;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .nav__bar {
+      padding: 0 20px;
+    }
+    .nav__right {
+      display: none;
+    }
+    .nav__menu {
+      display: inline-flex;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .drawer__link {
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

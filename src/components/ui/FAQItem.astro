@@ -1,0 +1,78 @@
+---
+// FAQ Item. Closed and Open states, keyboard and screen reader ready.
+interface Props {
+  question: string;
+  answer: string;
+  id: string;
+}
+const { question, answer, id } = Astro.props;
+---
+<div class="faq" data-faq>
+  <h3 class="faq__h">
+    <button type="button" class="faq__btn" aria-expanded="false" aria-controls={`${id}-a`} id={`${id}-q`}>
+      <span class="ts-heading-h3 faq__q">{question}</span>
+      <span class="ts-heading-h3 faq__icon" aria-hidden="true"><span class="plus">+</span><span class="times">×</span></span>
+    </button>
+  </h3>
+  <div class="faq__a" id={`${id}-a`} role="region" aria-labelledby={`${id}-q`}>
+    <div class="faq__inner">
+      <p class="ts-body-large-muted">{answer}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--line-subtle);
+    overflow: hidden;
+  }
+  .faq__h {
+    font: inherit;
+  }
+  .faq__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    padding: 26px 0;
+    text-align: left;
+  }
+  .faq__q {
+    flex: 1;
+  }
+  .faq__icon {
+    position: relative;
+    width: 1em;
+    text-align: center;
+  }
+  .faq__icon .times {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .faq__icon span {
+    transition: opacity 0.3s var(--ease);
+  }
+  .faq.is-open .plus {
+    opacity: 0;
+  }
+  .faq.is-open .times {
+    opacity: 1;
+  }
+  .faq__a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease);
+  }
+  .faq.is-open .faq__a {
+    grid-template-rows: 1fr;
+  }
+  .faq__inner {
+    overflow: hidden;
+    max-width: 760px;
+  }
+  .faq__inner p {
+    padding-bottom: 28px;
+  }
+</style>

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "discovery",
+    "order": 1,
+    "tier": "Discovery",
+    "price": "from €4,800",
+    "note": "Two weeks",
+    "features": [
+      "Audit of what exists",
+      "Stakeholder conversations",
+      "Direction in three routes",
+      "Written recommendation"
+    ],
+    "featured": false
+  },
+  {
+    "id": "identity",
+    "order": 2,
+    "tier": "Identity",
+    "price": "from €18,000",
+    "note": "Six to ten weeks",
+    "features": [
+      "Full visual identity",
+      "Typography & colour system",
+      "Printed matter",
+      "Guidelines, 60 to 90 pp.",
+      "Two rounds of revision"
+    ],
+    "featured": true
+  },
+  {
+    "id": "retainer",
+    "order": 3,
+    "tier": "Retainer",
+    "price": "from €3,200 / month",
+    "note": "Rolling, three-month minimum",
+    "features": [
+      "Ongoing design support",
+      "Shared Figma & Framer files",
+      "Monthly working session",
+      "Priority scheduling"
+    ],
+    "featured": false
+  }
+]

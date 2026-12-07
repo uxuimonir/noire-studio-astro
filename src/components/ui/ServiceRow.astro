@@ -1,0 +1,111 @@
+---
+// Service Row (Home services list). Opens on hover, focus or tap to show summary, price and image.
+import Img from "./Img.astro";
+interface Props {
+  title: string;
+  summary: string;
+  price: string;
+  image: string;
+  href: string;
+}
+const { title, summary, price, image, href } = Astro.props;
+const id = "svc-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+---
+<div class="srow" data-service-row>
+  <button type="button" class="srow__head" aria-expanded="false" aria-controls={id}>
+    <span class="ts-heading-display-40 c-text-ink srow__title">{title}</span>
+    <span class="ts-heading-title-24 c-text-soft srow__icon" aria-hidden="true"><span class="plus">+</span><span class="times">×</span></span>
+  </button>
+  <div class="srow__details" id={id}>
+    <div class="srow__inner">
+      <div class="srow__copy">
+        <p class="ts-label-15 c-text-soft srow__summary">{summary}</p>
+        <p class="ts-body-medium c-text-body">{price}</p>
+        <a href={href} class="ts-label-muted srow__more">View service →</a>
+      </div>
+      <div class="media srow__img"><Img file={image} /></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .srow {
+    border-top: 1px solid var(--line-soft);
+    background: var(--bg-page);
+  }
+  .srow__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    padding: 28px 0;
+    text-align: left;
+  }
+  .srow__icon {
+    position: relative;
+    width: 1em;
+    text-align: center;
+  }
+  .srow__icon .times {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .srow__icon span {
+    transition: opacity 0.3s var(--ease);
+  }
+  .srow.is-open .plus {
+    opacity: 0;
+  }
+  .srow.is-open .times {
+    opacity: 1;
+  }
+  .srow__details {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease);
+  }
+  .srow.is-open .srow__details {
+    grid-template-rows: 1fr;
+  }
+  .srow__inner {
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .srow.is-open .srow__inner {
+    padding-bottom: 28px;
+  }
+  .srow__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .srow__summary {
+    max-width: 420px;
+  }
+  .srow__more {
+    width: max-content;
+  }
+  .srow__more:hover {
+    color: var(--text-ink);
+  }
+  .srow__img {
+    width: 220px;
+    height: 140px;
+    flex: none;
+  }
+  @media (max-width: 767.98px) {
+    .srow__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .srow__img {
+      width: 100%;
+      height: 180px;
+    }
+  }
+</style>

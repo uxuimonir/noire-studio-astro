@@ -1,0 +1,107 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import JournalFeatureCard from "@/components/ui/JournalFeatureCard.astro";
+import BlogCard from "@/components/ui/BlogCard.astro";
+
+const posts = (await getCollection("journal")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const [latest, ...rest] = posts;
+---
+<BaseLayout
+  title="Journal | Noiré"
+  description="Essays and notes from the studio on restraint, process, captions and working slowly."
+  image="e9rKEMdPO4b0ZYmpNtwTfOHXkUE.jpg"
+>
+  <PageHero
+    image="Om8x1XflIT696OaxctMof36i0.jpg"
+    label={`Journal: ${posts.length} entries`}
+    icon="newspaper"
+    title={"Notes from\nthe studio"}
+    phoneTitle="Notes from the studio"
+    lede="Essays and working notes on restraint, process, captions and making things slowly. Written by the people who did the work."
+  />
+
+  <section class="jgrid" aria-label="Journal archive">
+    <div class="jgrid__w" data-anim style="--anim-delay:.08s">
+      <div class="jgrid__head">
+        <h2 class="ts-label-ink">All entries</h2>
+      </div>
+      {
+        latest && (
+          <JournalFeatureCard
+            title={latest.data.title}
+            category={latest.data.category}
+            excerpt={latest.data.excerpt}
+            author={latest.data.author}
+            date={latest.data.dateLabel}
+            image={latest.data.featuredImage}
+            href={`/journal/${latest.id}`}
+          />
+        )
+      }
+      <div class="jgrid__grid">
+        {
+          rest.map((p) => (
+            <BlogCard
+              title={p.data.title}
+              eyebrow={p.data.category}
+              meta={p.data.readingTimeLabel}
+              description={p.data.excerpt}
+              image={p.data.thumbnail}
+              href={`/journal/${p.id}`}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jgrid {
+    display: flex;
+    justify-content: center;
+    padding: 80px 48px;
+  }
+  .jgrid__w {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    max-width: 1760px;
+  }
+  .jgrid__head {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .jgrid__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 32px;
+  }
+  @media (max-width: 1439.98px) {
+    .jgrid {
+      padding: 64px 32px 72px;
+    }
+    .jgrid__w {
+      gap: 36px;
+    }
+    .jgrid__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .jgrid {
+      padding: 56px 16px;
+    }
+    .jgrid__w {
+      gap: 28px;
+    }
+    .jgrid__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+  }
+</style>

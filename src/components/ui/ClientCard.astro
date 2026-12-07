@@ -1,0 +1,47 @@
+---
+// Client Card. Company name chip used under the testimonial slider.
+interface Props {
+  name: string;
+  index?: number;
+  interactive?: boolean;
+}
+const { name, index = 0, interactive = false } = Astro.props;
+---
+{
+  interactive ? (
+    <button type="button" class="client" data-slide-to={index} aria-pressed={index === 0 ? "true" : "false"}>
+      <span class="ts-heading-h5 c-text-ink">{name}</span>
+    </button>
+  ) : (
+    <div class="client">
+      <span class="ts-heading-h5 c-text-ink">{name}</span>
+    </div>
+  )
+}
+
+<style>
+  .client {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px 0;
+    text-align: left;
+    border-top: 1px solid rgba(11, 11, 11, 0.16);
+    transition: opacity 0.5s var(--ease), border-color 0.5s var(--ease);
+  }
+  button.client {
+    opacity: 0.4;
+  }
+  button.client[aria-pressed="true"] {
+    opacity: 1;
+    border-top: 2px solid #0b0b0b;
+    padding-top: 19px;
+  }
+  button.client:hover {
+    opacity: 0.75;
+  }
+  button.client[aria-pressed="true"]:hover {
+    opacity: 1;
+  }
+</style>

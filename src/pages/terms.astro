@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LegalArticle from "@/components/sections/LegalArticle.astro";
+
+const sections = [
+  { heading: "Using this site", paragraphs: ["By visiting this website you agree to these terms. If you do not agree with them, please do not use the site.", "We may update the site and these terms at any time. Continuing to use the site after a change means you accept the new version."] },
+  { heading: "Content and ownership", paragraphs: ["All text, images, layouts and design on this site belong to the studio or to its clients and are shown for portfolio purposes.", "Please ask before reproducing, republishing or adapting anything you see here. Client work stays the property of the client."] },
+  { heading: "Demo content", paragraphs: ["The studio, people, clients, projects, awards and figures shown in this template are fictional. Demo photography is sourced from public libraries and should be replaced with your own before launch."] },
+  { heading: "Enquiries and projects", paragraphs: ["Sending an enquiry through the contact form does not create a contract. Work begins only once a written proposal has been agreed and signed by both sides.", "Fees, timelines, revisions and usage rights are set out in each proposal, and those terms take priority over this page."] },
+  { heading: "Links to other sites", paragraphs: ["This site may link to other websites. We do not control them and are not responsible for their content or their privacy practices."] },
+  { heading: "Liability", paragraphs: ["We work hard to keep the information here accurate, but we cannot guarantee that it is complete or current. The site is provided as it is, without warranties of any kind.", "To the extent the law allows, the studio is not liable for any loss that comes from using this site."] },
+  { heading: "Governing law", paragraphs: ["These terms are governed by the laws of Portugal. Any dispute will be handled by the courts of Lisbon, unless the law of your country says otherwise."] },
+  { heading: "Contact", paragraphs: ["If you have a question about these terms, write to the studio email address listed on the contact page."] },
+];
+---
+<BaseLayout title="Terms | Noiré" description="Terms of use for this website and its content." image="Gbztedd02snzBkkTC0PkWH7ppE.jpg" showContact={false}>
+  <LegalArticle
+    title="Terms"
+    label="Terms of use"
+    updated="Updated 1 September 2026"
+    excerpt="The terms below cover the use of this website. They are template text and are not legal advice."
+    indexLabel="In these terms"
+    prefix="terms"
+    sections={sections}
+    next={{ label: "Privacy", href: "/privacy" }}
+  />
+</BaseLayout>

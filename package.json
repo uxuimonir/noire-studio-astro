@@ -1,0 +1,24 @@
+{
+  "name": "noire-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NOIRÉ studio site. Astro port of the Framer template, same tokens, text styles, components and CMS.",
+  "scripts": {
+    "images": "node scripts/fetch-images.mjs",
+    "predev": "node scripts/fetch-images.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/fetch-images.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/inter-tight": "^5.2.5",
+    "astro": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

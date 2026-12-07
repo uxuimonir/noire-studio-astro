@@ -1,0 +1,122 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import FilterChip from "@/components/ui/FilterChip.astro";
+import ProjectCardWide from "@/components/ui/ProjectCardWide.astro";
+import TestimonialSection from "@/components/sections/TestimonialSection.astro";
+import { workCategories } from "@/data/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout
+  title="Work | Noiré"
+  description="Selected projects across identity, exhibition, editorial, spatial and digital design."
+  image="YTd9aC74d790rIGz6G4eCBogE.png"
+>
+  <PageHero
+    image="f1wLystiRO1m6T5iXlmMgdUdhwE.jpg"
+    title={"Selected work,\n2022 to 2026"}
+    lede="Identities, exhibitions, books, spaces and archives. Switch to the index for a faster, text-only view."
+  />
+
+  <section class="grid-sec" aria-label="Work grid">
+    <div class="grid-sec__w" data-anim style="--anim-delay:.08s">
+      <div class="grid-sec__head">
+        <h2 class="ts-label-ink">Projects</h2>
+        <p class="ts-label-muted" data-filter-status aria-live="polite">{projects.length} projects shown</p>
+      </div>
+      <div class="grid-sec__filters" role="group" aria-label="Filter by category" data-filter-group="#work-grid">
+        <FilterChip label="All" active />
+        {workCategories.map((c) => <FilterChip label={c} />)}
+      </div>
+      <div class="grid-sec__grid" id="work-grid" data-anim style="--anim-delay:.1s">
+        {
+          projects.map((p) => (
+            <div class="grid-sec__item" data-category={p.data.category}>
+              <ProjectCardWide
+                title={p.data.title}
+                category={p.data.category}
+                year={p.data.year}
+                description={p.data.summary}
+                image={p.data.cover}
+                href={`/work/${p.id}`}
+              />
+            </div>
+          ))
+        }
+        <div class="grid-sec__empty" data-filter-empty hidden>
+          <p class="ts-body-base-muted">No projects in this category yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <TestimonialSection />
+</BaseLayout>
+
+<style>
+  .grid-sec {
+    display: flex;
+    justify-content: center;
+    padding: 48px 64px 96px;
+    overflow: clip;
+  }
+  .grid-sec__w {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    max-width: 1760px;
+  }
+  .grid-sec__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .grid-sec__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .grid-sec__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 24px;
+  }
+  .grid-sec__item[hidden] {
+    display: none;
+  }
+  .grid-sec__empty {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 220px;
+    border: 1px dashed var(--line-subtle);
+  }
+  .grid-sec__empty[hidden] {
+    display: none;
+  }
+  @media (max-width: 1439.98px) {
+    .grid-sec {
+      padding: 64px 32px 16px;
+    }
+    .grid-sec__grid {
+      gap: 40px 24px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .grid-sec {
+      padding: 56px 16px 16px;
+    }
+    .grid-sec__w {
+      gap: 28px;
+    }
+    .grid-sec__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+// Process Row. Idle and Active states. The active row reveals its text and swaps the image beside the list.
+interface Props {
+  number: string;
+  title: string;
+  text: string;
+  index: number;
+  active?: boolean;
+}
+const { number, title, text, index, active = false } = Astro.props;
+---
+<div class:list={["prow", { "is-active": active }]} data-process-step={index} tabindex="0" role="button" aria-pressed={active ? "true" : "false"}>
+  <div class="prow__head">
+    <p class="ts-body-caption c-text-taupe prow__num">{number}</p>
+    <p class="ts-heading-row-title prow__title">{title}</p>
+  </div>
+  <div class="prow__reveal">
+    <p class="ts-body-medium c-text-body prow__text">{text}</p>
+  </div>
+</div>
+
+<style>
+  .prow {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 0;
+    border-top: 1px solid var(--line-soft);
+    background: var(--bg-page);
+    cursor: pointer;
+    transition: border-color 0.5s var(--ease);
+  }
+  .prow.is-active {
+    border-color: var(--text-ink);
+  }
+  .prow__head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .prow__num {
+    width: 28px;
+    flex: none;
+  }
+  .prow__title {
+    flex: 1;
+    color: var(--text-taupe-light);
+    transition: color 0.5s var(--ease);
+  }
+  .prow.is-active .prow__title,
+  .prow:hover .prow__title {
+    color: var(--text-ink);
+  }
+  .prow__reveal {
+    height: 0;
+    overflow: hidden;
+    padding: 6px 0 0 48px;
+    transition: height 0.6s var(--ease);
+  }
+  .prow.is-active .prow__reveal {
+    height: 72px;
+  }
+  .prow__text {
+    max-width: 460px;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+  .prow.is-active .prow__text {
+    opacity: 1;
+  }
+  @media (max-width: 767.98px) {
+    .prow.is-active .prow__reveal {
+      height: 96px;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+// Button. Variants: Primary (ink on light sections) and Light (for dark sections or imagery).
+interface Props {
+  label: string;
+  href: string;
+  variant?: "primary" | "light";
+  class?: string;
+  full?: boolean;
+  ariaLabel?: string;
+}
+const { label, href, variant = "primary", class: cls = "", full = false, ariaLabel } = Astro.props;
+---
+<a href={href} class:list={["btn", `btn--${variant}`, { "btn--full": full }, cls]} aria-label={ariaLabel}>
+  <span class="ts-label-eyebrow-wide btn__label">{label}</span>
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 22px 40px;
+    border-radius: var(--radius);
+    transition: opacity 0.25s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
+    white-space: nowrap;
+  }
+  .btn:hover {
+    opacity: 0.86;
+  }
+  .btn--primary {
+    background: var(--text-ink);
+  }
+  .btn--primary .btn__label {
+    color: var(--bg-page);
+  }
+  .btn--light {
+    background: var(--bg-page);
+  }
+  .btn--light .btn__label {
+    color: var(--text-ink);
+  }
+  .btn--full {
+    width: 100%;
+  }
+</style>

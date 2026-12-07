@@ -1,0 +1,21 @@
+---
+// Detail Cell. A label and a value (project facts and credits).
+interface Props {
+  label: string;
+  value?: string;
+}
+const { label, value = "" } = Astro.props;
+---
+<div class="dcell">
+  <dt class="ts-label-muted">{label}</dt>
+  <dd class="ts-body-base">{value}</dd>
+</div>
+
+<style>
+  .dcell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+</style>

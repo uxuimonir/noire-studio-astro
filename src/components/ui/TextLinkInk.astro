@@ -1,0 +1,33 @@
+---
+// Text Link Ink. Uppercase label on a 1px rule. Variants: Ink and Inverse.
+interface Props {
+  label: string;
+  href: string;
+  variant?: "ink" | "inverse";
+  class?: string;
+}
+const { label, href, variant = "ink", class: cls = "" } = Astro.props;
+---
+<a href={href} class:list={["tlink-ink", `tlink-ink--${variant}`, cls]}>
+  <span class="ts-label-ink">{label}</span>
+</a>
+
+<style>
+  .tlink-ink {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 0 6px;
+    border-bottom: 1px solid var(--bg-dark);
+    width: max-content;
+    transition: opacity 0.25s var(--ease);
+  }
+  .tlink-ink:hover {
+    opacity: 0.6;
+  }
+  .tlink-ink--inverse {
+    border-color: var(--text-on-dark);
+  }
+  .tlink-ink--inverse span {
+    color: var(--text-on-dark);
+  }
+</style>

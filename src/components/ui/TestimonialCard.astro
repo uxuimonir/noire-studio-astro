@@ -1,0 +1,32 @@
+---
+// Testimonial Card. Quote, author and role.
+interface Props {
+  quote: string;
+  author: string;
+  role: string;
+}
+const { quote, author, role } = Astro.props;
+---
+<figure class="tcard">
+  <blockquote class="ts-heading-display-xs c-text-ink">{quote}</blockquote>
+  <figcaption class="tcard__by">
+    <span class="ts-body-ui c-text-ink">{author}</span>
+    <span class="ts-body-caption c-text-taupe">{role}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .tcard {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    width: 100%;
+  }
+  .tcard__by {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-strong);
+  }
+</style>

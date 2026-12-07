@@ -1,0 +1,90 @@
+---
+// Form field for the dark enquiry form. Types: text, email, textarea and select.
+interface Props {
+  label: string;
+  name: string;
+  type?: "text" | "email" | "textarea" | "select";
+  placeholder?: string;
+  required?: boolean;
+  options?: string[];
+  autocomplete?: string;
+}
+const { label, name, type = "text", placeholder = "", required = true, options = [], autocomplete } = Astro.props;
+const id = `f-${name}`;
+---
+<label class="field" for={id}>
+  <span class="ts-label-inverse-muted">{label}{required ? "" : " (optional)"}</span>
+  {
+    type === "textarea" ? (
+      <textarea id={id} name={name} placeholder={placeholder} required={required} rows="5"></textarea>
+    ) : type === "select" ? (
+      <span class="field__select">
+        <select id={id} name={name} required={required}>
+          <option value="" selected disabled={required}>
+            Choose one
+          </option>
+          {options.map((o) => (
+            <option value={o}>{o}</option>
+          ))}
+        </select>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6l5 5 5-5" /></svg>
+      </span>
+    ) : (
+      <input id={id} name={name} type={type} placeholder={placeholder} required={required} autocomplete={autocomplete} />
+    )
+  }
+</label>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+  input,
+  textarea,
+  select {
+    width: 100%;
+    height: 52px;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--line-on-dark-25);
+    border-radius: var(--radius);
+    color: var(--text-white);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.2;
+    transition: border-color 0.25s var(--ease);
+    appearance: none;
+  }
+  textarea {
+    height: 140px;
+    resize: none;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(169, 164, 154);
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+    border-color: rgb(217, 87, 63);
+  }
+  .field__select {
+    position: relative;
+    display: block;
+  }
+  .field__select svg {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgb(153, 153, 153);
+    pointer-events: none;
+  }
+  select option {
+    color: var(--text-ink);
+  }
+</style>

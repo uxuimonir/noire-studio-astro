@@ -1,0 +1,254 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Img from "@/components/ui/Img.astro";
+import ProjectCard from "@/components/ui/ProjectCard.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import Button from "@/components/ui/Button.astro";
+import ProcessSection from "@/components/sections/ProcessSection.astro";
+
+export async function getStaticPaths() {
+  const services = await getCollection("services");
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+const { service } = Astro.props;
+const s = service.data;
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+---
+<BaseLayout title={`${s.title} | Noiré Services`} description={s.summary} image={s.image}>
+  <section class="shero" aria-label="Service">
+    <p class="ts-label-muted" data-anim data-mount style="--anim-delay:.2s">{s.number}</p>
+    <h1 class="ts-heading-mega-96 t-ts-heading-display-64-b p-ts-heading-display-44-b-2 c-text-ink" data-text-reveal data-mount>{s.title}</h1>
+    <p class="ts-body-large shero__summary" data-anim data-mount style="--anim-delay:.5s">{s.summary}</p>
+  </section>
+
+  <section class="simg" aria-label="Service image">
+    <div class="media simg__box" data-reveal><Img file={s.image} loading="eager" /></div>
+  </section>
+
+  <section class="sfacts" aria-label="Service facts">
+    <div class="sfacts__pair">
+      <div class="sfacts__cell">
+        <p class="ts-label-muted">Starting at</p>
+        <p class="ts-body-large c-text-ink">{s.price}</p>
+      </div>
+      <div class="sfacts__cell">
+        <p class="ts-label-muted">Timeline</p>
+        <p class="ts-body-large c-text-ink">{s.timeline}</p>
+      </div>
+    </div>
+    <div class="sfacts__cell">
+      <p class="ts-label-muted">Best for</p>
+      <p class="ts-body-large c-text-ink">{s.bestFor}</p>
+    </div>
+  </section>
+
+  <section class="sbody" aria-label="Service details">
+    <div class="sbody__col" data-anim>
+      <h2 class="ts-label-muted">Overview</h2>
+      <p class="ts-body-large c-text-ink" style="text-wrap:pretty">{s.detail}</p>
+      <h3 class="ts-label-muted sbody__sub">Approach</h3>
+      <p class="ts-body-base-muted" style="text-wrap:pretty">{s.approach}</p>
+    </div>
+    <div class="sbody__col" data-anim style="--anim-delay:.1s">
+      <h2 class="ts-label-muted">What’s included</h2>
+      <ol class="sbody__list" role="list">
+        {
+          s.deliverables.map((d, i) => (
+            <li class="sbody__item">
+              <span class="ts-label-muted sbody__no">{String(i + 1).padStart(2, "0")}</span>
+              <span class="ts-body-large c-text-ink">{d}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="sout" aria-label="Outcome">
+    <h2 class="ts-label-muted">Outcome</h2>
+    <p class="ts-heading-display-40-b t-ts-heading-display-32-b-2 p-ts-heading-title-26-b c-text-ink sout__text" data-text-reveal>{s.outcome}</p>
+  </section>
+
+  <ProcessSection withIntro pad="service" />
+
+  <section class="srel" aria-label="Related work">
+    <h2 class="ts-heading-display-s c-text-ink">Selected work</h2>
+    <div class="srel__row">
+      {projects.map((p) => <div class="srel__item"><ProjectCard title={p.data.title} year={p.data.year} image={p.data.thumbnail} href={`/work/${p.id}`} /></div>)}
+    </div>
+  </section>
+
+  <section class="scta" aria-label="Next steps">
+    <TextLink label="All services" href="/services" />
+    <Button label="Start a project" href="/contact" />
+  </section>
+</BaseLayout>
+
+<style>
+  .shero {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 160px 64px 64px;
+  }
+  .shero__summary {
+    max-width: 720px;
+    text-wrap: pretty;
+  }
+  .simg {
+    padding: 0 64px;
+  }
+  .simg__box {
+    height: 640px;
+  }
+  .sfacts {
+    display: flex;
+    gap: 64px;
+    padding: 40px 64px;
+    margin-top: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .sfacts__pair {
+    flex: 1 1 0;
+    display: flex;
+    gap: 64px;
+  }
+  .sfacts__cell {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sbody {
+    display: flex;
+    gap: 96px;
+    padding: 72px 64px 88px;
+  }
+  .sbody__col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .sbody__list {
+    margin: 0;
+    padding: 0;
+  }
+  .sbody__item {
+    display: flex;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .sbody__no {
+    width: 32px;
+    flex: none;
+    padding-top: 6px;
+  }
+  .sout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 96px 64px;
+    border-top: 1px solid var(--line-strong);
+  }
+  .sout__text {
+    max-width: 900px;
+    text-wrap: pretty;
+  }
+  .srel {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 96px 64px;
+  }
+  .srel__row {
+    display: flex;
+    gap: 24px;
+  }
+  .srel__item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .scta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 64px 140px;
+  }
+  @media (max-width: 1439.98px) {
+    .shero {
+      padding: 140px 40px 40px;
+    }
+    .simg {
+      padding: 0 40px;
+    }
+    .simg__box {
+      height: 460px;
+    }
+    .sfacts {
+      padding: 32px 40px;
+    }
+    .sbody {
+      gap: 40px;
+      padding: 56px 40px 40px;
+    }
+    .sout {
+      padding: 72px 40px;
+    }
+    .sout__text {
+      max-width: none;
+    }
+    .srel {
+      padding: 72px 40px;
+    }
+    .srel__row {
+      gap: 20px;
+    }
+    .scta {
+      padding: 0 40px 100px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .shero {
+      padding: 112px 20px 32px;
+    }
+    .simg {
+      padding: 0 20px;
+    }
+    .simg__box {
+      height: 300px;
+    }
+    .sfacts {
+      flex-direction: column;
+      gap: 24px;
+      padding: 28px 20px;
+    }
+    .sfacts__pair {
+      gap: 24px;
+    }
+    .sbody {
+      flex-direction: column;
+      gap: 28px;
+      padding: 40px 20px 32px;
+    }
+    .sout {
+      padding: 56px 20px;
+    }
+    .srel {
+      padding: 56px 20px;
+    }
+    .srel__row {
+      flex-direction: column;
+      gap: 32px;
+    }
+    .scta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 0 20px 80px;
+    }
+  }
+</style>
