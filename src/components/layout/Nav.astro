@@ -16,9 +16,6 @@ const right = primaryNav.slice(2);
     </nav>
     <a href="/" class="ts-heading-h3 nav__wordmark" aria-label="Noiré, home">{site.wordmark}</a>
     <nav class="nav__right" aria-label="Secondary">
-      {left.map((l) => (
-        <a href={l.href} class="ts-label-ink link-nav nav__tablet-only" aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
-      ))}
       {right.map((l) => (
         <a href={l.href} class="ts-label-ink link-nav" aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
       ))}
@@ -65,7 +62,7 @@ const right = primaryNav.slice(2);
     background: var(--text-white-90);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line-ink-8);
+    box-shadow: inset 0 -1px 0 var(--line-ink-8);
     transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
   }
   .nav__left,
@@ -85,7 +82,6 @@ const right = primaryNav.slice(2);
   .nav__wordmark:hover {
     color: var(--text-soft);
   }
-  .nav__tablet-only,
   .nav__menu {
     display: none;
   }
@@ -129,7 +125,7 @@ const right = primaryNav.slice(2);
     align-items: center;
     gap: 16px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--line-dark);
+    box-shadow: inset 0 -1px 0 0 var(--line-dark);
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.6s var(--ease) var(--anim-delay), transform 0.6s var(--ease) var(--anim-delay);
@@ -174,9 +170,6 @@ const right = primaryNav.slice(2);
     }
     .nav__left {
       display: none;
-    }
-    .nav__tablet-only {
-      display: inline;
     }
     .nav__wordmark {
       order: -1;

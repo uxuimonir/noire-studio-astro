@@ -190,7 +190,7 @@ const featured = projects.find((p) => p.id === "lowlight") ?? projects[0];
     top: 340px;
     width: 700px;
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 32;
+    font-variation-settings: normal;
     font-weight: 400;
     font-size: 128px;
     line-height: 0.95em;
@@ -244,7 +244,7 @@ const featured = projects.find((p) => p.id === "lowlight") ?? projects[0];
     justify-content: space-between;
     gap: 24px;
     padding-top: 28px;
-    border-top: 1px solid var(--line-soft);
+    box-shadow: inset 0 1px 0 0 var(--line-soft);
   }
   .work__cards {
     display: flex;
@@ -286,7 +286,7 @@ const featured = projects.find((p) => p.id === "lowlight") ?? projects[0];
     gap: 48px;
     width: 100%;
     padding-top: 28px;
-    border-top: 1px solid var(--gray-800);
+    box-shadow: inset 0 1px 0 0 var(--gray-800);
   }
   .case__facts div {
     display: flex;
@@ -307,6 +307,7 @@ const featured = projects.find((p) => p.id === "lowlight") ?? projects[0];
     flex-direction: column;
   }
   .services__end {
+    margin-top: -24px; /* the closing rule sits directly under the last row */
     height: 1px;
     background: var(--gray-200);
   }
@@ -485,7 +486,6 @@ const featured = projects.find((p) => p.id === "lowlight") ?? projects[0];
       left: 20px;
       bottom: 40px;
       width: 280px;
-      max-width: calc(100% - 140px);
     }
     .hero__link {
       bottom: 24px;

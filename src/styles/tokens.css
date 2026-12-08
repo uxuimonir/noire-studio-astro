@@ -35,9 +35,9 @@
   --accent-deep: rgb(90, 90, 90); /* Accent/Deep: Category label */
 
   /* Fonts */
-  --font-display: "Inter Variable", "Inter", system-ui, sans-serif;
-  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
-  --font-ui: "Inter Tight Variable", "Inter Tight", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Inter Display", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-ui: "Inter Tight Variable", "Inter Tight", "Inter", system-ui, sans-serif;
 
   /* Layout */
   --page-x: 64px;        /* side padding: 64 desktop, 32 tablet, 20 phone */

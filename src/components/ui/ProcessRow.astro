@@ -24,13 +24,13 @@ const { number, title, text, index, active = false } = Astro.props;
     display: flex;
     flex-direction: column;
     padding: 18px 0;
-    border-top: 1px solid var(--line-soft);
+    box-shadow: inset 0 1px 0 0 var(--line-soft);
     background: var(--bg-page);
     cursor: pointer;
-    transition: border-color 0.5s var(--ease);
+    transition: box-shadow 0.5s var(--ease);
   }
   .prow.is-active {
-    border-color: var(--text-ink);
+    box-shadow: inset 0 1px 0 0 var(--text-ink);
   }
   .prow__head {
     display: flex;

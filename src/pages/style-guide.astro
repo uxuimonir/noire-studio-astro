@@ -11,7 +11,7 @@ const groups = ["Background", "Text", "Line", "Overlay", "Gray", "Accent"].map((
   colors: designTokens.colors.filter((c) => c.name.startsWith(g + "/")),
 }));
 const families = [
-  { name: "Inter Display", role: "Headings and display type. Inter at the 32 optical size.", css: "var(--font-display)", vs: '"opsz" 32' },
+  { name: "Inter Display", role: "Headings and display type. Inter Display, self hosted.", css: "var(--font-display)", vs: "normal" },
   { name: "Inter", role: "Rich text, CMS headings, the footer wordmark and email.", css: "var(--font-sans)", vs: "normal" },
   { name: "Inter Tight", role: "Body copy, labels, buttons and every small UI text.", css: "var(--font-ui)", vs: "normal" },
 ];
@@ -191,7 +191,7 @@ const sampleFor = (size: number) => (size >= 60 ? "Noir√©" : size >= 30 ? "Noir√
     gap: 40px;
     align-items: center;
     padding: 24px 0;
-    border-top: 1px solid var(--line-soft);
+    box-shadow: inset 0 1px 0 0 var(--line-soft);
   }
   .sg-style__meta {
     display: flex;

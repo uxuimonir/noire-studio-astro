@@ -141,7 +141,7 @@ def rules(p, sel, i):
          f"line-height:{p['lh']}", f"letter-spacing:{p['ls'][i]}",
          f"text-transform:{'uppercase' if p['upper'] else 'none'}"]
     if p["font"] == D:
-        r.append('font-variation-settings:"opsz" 32')
+        r.append('font-variation-settings:normal')
     else:
         r.append("font-variation-settings:normal")
     return f"{sel}{{{';'.join(r)}}}"
@@ -175,9 +175,9 @@ for name, var, val, note in COLORS:
 tok += [
     "",
     "  /* Fonts */",
-    '  --font-display: "Inter Variable", "Inter", system-ui, sans-serif;',
-    '  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;',
-    '  --font-ui: "Inter Tight Variable", "Inter Tight", "Inter Variable", system-ui, sans-serif;',
+    '  --font-display: "Inter Display", "Inter", system-ui, sans-serif;',
+    '  --font-sans: "Inter", system-ui, sans-serif;',
+    '  --font-ui: "Inter Tight Variable", "Inter Tight", "Inter", system-ui, sans-serif;',
     "",
     "  /* Layout */",
     "  --page-x: 64px;        /* side padding: 64 desktop, 32 tablet, 20 phone */",

@@ -101,13 +101,10 @@ const { withIntro = false, headingTag: H = "h2", pad = "home" } = Astro.props;
     opacity: 1;
     transform: none;
   }
-  .proc__caption {
-    max-width: 320px;
-  }
   .proc__steps {
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid var(--line-soft);
+    box-shadow: inset 0 -1px 0 0 var(--line-soft);
     align-self: flex-start;
   }
   @media (max-width: 1439.98px) {

@@ -19,14 +19,14 @@ const { label, href, variant = "dark", class: cls = "" } = Astro.props;
     align-items: center;
     gap: 8px;
     padding-bottom: 4px;
-    border-bottom: 1px solid var(--text-ink);
+    box-shadow: inset 0 -1px 0 0 var(--text-ink);
     width: max-content;
   }
   .tlink span {
     color: var(--text-ink);
   }
   .tlink--light {
-    border-color: var(--bg-page);
+    box-shadow: inset 0 -1px 0 0 var(--bg-page);
   }
   .tlink--light span {
     color: var(--bg-page);

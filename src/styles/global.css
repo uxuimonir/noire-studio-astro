@@ -22,7 +22,9 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  text-rendering: auto;
+  /* Framer enables these Inter stylistic alternates on every text style. */
+  font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
   overflow-x: clip;
 }
 
@@ -272,16 +274,12 @@ a:focus-visible .zoom img {
 
 /* Page enter */
 html.js body {
-  animation: page-in 0.7s var(--ease-soft) both;
+  animation: page-in 0.7s var(--ease-soft) backwards;
 }
+/* Opacity only: a transform on <body> would become the containing block for the fixed nav and CTA. */
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -345,7 +343,7 @@ html.js body {
 }
 .rich h1 {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 32;
+  font-variation-settings: normal;
   font-weight: 400;
   font-size: 80px;
   line-height: 1;
@@ -354,7 +352,7 @@ html.js body {
 }
 .rich h2 {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 32;
+  font-variation-settings: normal;
   font-weight: 400;
   font-size: 36px;
   line-height: 1.1;
@@ -364,7 +362,7 @@ html.js body {
 }
 .rich h3 {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 32;
+  font-variation-settings: normal;
   font-weight: 400;
   font-size: 22px;
   line-height: 1.2;

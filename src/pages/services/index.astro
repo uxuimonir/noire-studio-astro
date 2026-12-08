@@ -84,7 +84,7 @@ const faqs = (await getCollection("faqs")).sort((a, b) => a.data.order - b.data.
   .faq__list {
     flex: 1 1 0;
     min-width: 0;
-    border-bottom: 1px solid var(--line-subtle);
+    box-shadow: inset 0 -1px 0 0 var(--line-subtle);
   }
   @media (max-width: 1439.98px) {
     .detail {
