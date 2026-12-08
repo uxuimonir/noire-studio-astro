@@ -117,6 +117,7 @@ const { withIntro = false, headingTag: H = "h2", pad = "home" } = Astro.props;
     }
     .proc--service {
       padding: 96px 40px;
+      gap: 64px;
     }
     .proc__intro {
       width: 320px;
@@ -140,6 +141,7 @@ const { withIntro = false, headingTag: H = "h2", pad = "home" } = Astro.props;
       padding: 40px 20px;
     }
     .proc--service {
+      gap: 40px;
       padding: 64px 20px;
     }
     .proc__header {
@@ -155,6 +157,17 @@ const { withIntro = false, headingTag: H = "h2", pad = "home" } = Astro.props;
     }
     .proc__images {
       height: 340px;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1439.98px) {
+    .proc--service .proc__title {
+      max-width: 360px;
+    }
+  }
+  @media (min-width: 768px) {
+    .proc--home .proc__caption,
+    .proc--service .proc__caption {
+      max-width: 320px;
     }
   }
 </style>

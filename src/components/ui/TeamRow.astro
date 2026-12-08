@@ -49,32 +49,15 @@ const { number, name, position, index, active = false } = Astro.props;
   }
   .trow__role {
     display: grid;
-    max-height: 0;
+    max-height: 6px;
+    padding-bottom: 6px;
     opacity: 0;
     overflow: hidden;
     transition: max-height 0.6s var(--ease), opacity 0.6s var(--ease), padding 0.6s var(--ease);
   }
   .trow.is-active .trow__role {
-    max-height: 80px;
+    max-height: 72px;
     opacity: 1;
-    padding: 10px 0 52px;
-  }
-  /* Big names calm down on smaller screens (TeamHover behaviour) */
-  @media (max-width: 1199.98px) {
-    .trow__name {
-      font-size: 44px;
-      line-height: 1.1;
-    }
-    .trow__num {
-      padding-top: 16px;
-    }
-  }
-  @media (max-width: 767.98px) {
-    .trow__name {
-      font-size: 32px;
-    }
-    .trow__num {
-      padding-top: 10px;
-    }
+    padding: 10px 0 39px;
   }
 </style>

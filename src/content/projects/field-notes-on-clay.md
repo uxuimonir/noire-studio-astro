@@ -21,4 +21,4 @@ seoDescription: "Identity for a ceramics studio, built from glaze tests and the 
 
 Kiln Room is a two-person ceramics studio that sells a small number of pieces each season. Their old logo was a vector drawing of a pot. They wanted something closer to how they actually work.
 
-The new mark is stamped into every piece by hand, and the printed version is scanned from those stamps each season, so the identity drifts with the clay. Colour is taken directly from glaze tests: one ash, one iron, one unglazed body.
+The new mark is stamped into every piece by hand, and the printed version is scanned from those stamps each season — so the identity drifts with the clay. Colour is taken directly from glaze tests: one ash, one iron, one unglazed body.

@@ -17,7 +17,7 @@ seoTitle: "On restraint, and what it costs | Noiré Journal"
 seoDescription: "Restraint is usually described as taking things away. In practice it is mostly about deciding, early, what you will refuse to add later."
 ---
 
-Every project reaches a point where something feels missing. The page looks quiet, the room looks empty, the catalogue looks unfinished. The instinct is to add: a second typeface, a colour, a pattern, a line of copy that explains what the image already says.
+Every project reaches a point where something feels missing. The page looks quiet, the room looks empty, the catalogue looks unfinished. The instinct is to add — a second typeface, a colour, a pattern, a line of copy that explains what the image already says.
 
 Most of the time, that feeling is not a sign that something is missing. It is the discomfort of seeing a thing at its actual size. Restraint is learning to sit with that discomfort long enough to tell the difference.
 

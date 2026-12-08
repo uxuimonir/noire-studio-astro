@@ -6,6 +6,7 @@ featured: true
 cover: "qadGxAWCmZsRoAfRxLJylXuErI.jpg"
 thumbnail: "qadGxAWCmZsRoAfRxLJylXuErI.jpg"
 summary: "Art direction for a lighting maker's first collection, shot entirely after dark."
+lede: "Art direction for a lighting maker’s first collection — shot entirely after dark."
 thesis: "Photographing lamps by the light they give, not the way they look."
 client: "Atelier Ombra"
 year: "2024"

@@ -20,6 +20,6 @@ seoTitle: "Tidewater: Spatial identity & signage | Noiré"
 seoDescription: "Spatial identity, signage and tile system for a restored 1930s seawater bathhouse."
 ---
 
-Baía Baths reopened after eleven years behind scaffolding. The building already had a voice, green-glazed tile, a vaulted pool hall and a long window onto the Atlantic, and the brief was to add as little as possible.
+Baía Baths reopened after eleven years behind scaffolding. The building already had a voice — green-glazed tile, a vaulted pool hall and a long window onto the Atlantic — and the brief was to add as little as possible.
 
 The signage is fired into tile rather than mounted on it, using a custom stencil alphabet derived from the original pool-depth numerals. Colour comes only from the glaze; print matter follows the same two greens and a sea-washed white.

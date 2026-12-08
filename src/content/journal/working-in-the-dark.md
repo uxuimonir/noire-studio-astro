@@ -17,6 +17,8 @@ seoTitle: "Working in the dark | Noiré Journal"
 seoDescription: "How we photographed a lighting collection using nothing but the lamps themselves."
 ---
 
+<p></p>
+
 The brief for Lowlight was simple: show what the lamps do, not just what they look like. The only honest way to do that was to switch every other light off.
 
 We shot over six nights in three borrowed apartments. Exposures were long, the camera never moved, and the only retouching was dust.

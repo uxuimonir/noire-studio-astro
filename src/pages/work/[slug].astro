@@ -44,7 +44,8 @@ const related = projects
 
   <article class="story" aria-label="Project story">
     <div class="rich story__w" data-anim style="--anim-delay:.08s">
-      <p>{p.summary}</p>
+      <p></p>
+      <p>{p.lede ?? p.summary}</p>
       <Content />
     </div>
   </article>
@@ -132,6 +133,7 @@ const related = projects
   }
   .credits__grid {
     display: grid;
+    grid-auto-rows: 1fr;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
     padding-top: 28px;
@@ -181,6 +183,9 @@ const related = projects
     .gallery__grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 28px;
+    }
+    .facts__grid {
+      gap: 24px;
     }
     .story {
       padding-block: 56px;

@@ -17,10 +17,12 @@ seoTitle: "A studio in January | Noiré Journal"
 seoDescription: "We close for two weeks every winter. This is what we do instead of working."
 ---
 
+<p></p>
+
 Every January the studio closes to clients for two weeks. We clean, we print, we pin things to the wall that have nothing to do with any brief.
 
 Paper Weather began in one of those weeks. So did the stencil alphabet that became the Tidewater signage. Neither would have happened in a normal month.
 
 > Unbilled time is where most of our good ideas are filed.
 
-We publish the results in the studio archive: sketches, tests and fragments that never became projects, and a few that did.
+We publish the results in the studio archive — sketches, tests and fragments that never became projects, and a few that did.

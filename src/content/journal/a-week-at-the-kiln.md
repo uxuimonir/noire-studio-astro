@@ -17,6 +17,8 @@ seoTitle: "A week at the kiln | Noiré Journal"
 seoDescription: "Notes from five days in Kyoto with Kiln Room, watching an identity get fired rather than printed."
 ---
 
+<p></p>
+
 We arrived on a Monday with a box of rubber stamps and a plan. By Wednesday the plan had changed twice. Clay does not behave like paper: a stamp pressed too deep tears the surface, too shallow and the glaze fills it in.
 
 The final mark is about a third shallower than our first drawing, with wider counters. It looks clumsier on screen and much better on a pot.

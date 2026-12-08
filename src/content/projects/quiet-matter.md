@@ -20,6 +20,6 @@ seoTitle: "Quiet Matter: Exhibition identity & catalogue | Noiré"
 seoDescription: "Identity, wayfinding and catalogue for a survey of post-war stone sculpture."
 ---
 
-Quiet Matter gathered forty sculptures made between 1948 and 1979, most of them carved rather than cast. The curators wanted visitors to slow down before they read anything, to register mass, grain and shadow first.
+Quiet Matter gathered forty sculptures made between 1948 and 1979, most of them carved rather than cast. The curators wanted visitors to slow down before they read anything — to register mass, grain and shadow first.
 
 We built the identity around that delay. Wall texts sit low and small, set in a single weight. Titles are placed at the height of a plinth rather than at eye level, so reading happens in the same posture as looking. The catalogue follows the same logic: full-bleed plates first, captions gathered at the back.

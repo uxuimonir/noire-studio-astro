@@ -177,7 +177,7 @@ tok += [
     "  /* Fonts */",
     '  --font-display: "Inter Display", "Inter", system-ui, sans-serif;',
     '  --font-sans: "Inter", system-ui, sans-serif;',
-    '  --font-ui: "Inter Tight Variable", "Inter Tight", "Inter", system-ui, sans-serif;',
+    '  --font-ui: "Inter Tight", "Inter", system-ui, sans-serif;',
     "",
     "  /* Layout */",
     "  --page-x: 64px;        /* side padding: 64 desktop, 32 tablet, 20 phone */",

@@ -15,6 +15,7 @@ const projects = defineCollection({
     cover: z.string(),
     thumbnail: z.string(),
     summary: z.string(), // Short description
+    lede: z.string().optional(), // Story lede when it differs from the summary
     thesis: z.string(),
     client: z.string(),
     year: z.string(),

@@ -133,6 +133,9 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
     gap: 20px;
   }
   .sbody__list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
     margin: 0;
     padding: 0;
   }
@@ -141,6 +144,9 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
     gap: 24px;
     padding: 16px 0;
     box-shadow: inset 0 1px 0 0 var(--line-strong);
+  }
+  .sbody__item > span:last-child {
+    padding-right: 2px;
   }
   .sbody__no {
     width: 32px;
@@ -171,6 +177,12 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
   .srel__item {
     flex: 1 1 0;
     min-width: 0;
+  }
+  .srel__item :global(.pcard) {
+    gap: 16px;
+  }
+  .srel__item :global(.pcard__img) {
+    height: 560px;
   }
   .scta {
     display: flex;

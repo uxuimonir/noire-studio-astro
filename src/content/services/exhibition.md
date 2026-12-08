@@ -3,7 +3,7 @@ title: "Exhibition"
 number: "02"
 order: 2
 summary: "Exhibition identities, wall texts and wayfinding."
-detail: "Graphics that support looking rather than compete with it: reading heights, caption systems, signage and printed matter for a show's whole lifespan."
+detail: "Graphics that support looking rather than compete with it: reading heights, caption systems, signage and printed matter for a show’s whole lifespan."
 includes: "Exhibition identity · Wall texts & captions · Wayfinding · Posters & invitations"
 image: "MXJJWwJTymEsmNtOCJPlll3p4E.jpg"
 price: "From €4,500"

@@ -19,6 +19,6 @@ seoTitle: "Paper Weather: Print series | Noiré"
 seoDescription: "A self-initiated risograph series translating a year of Lisbon weather into colour and form."
 ---
 
-Every Sunday for a year, the studio printed one sheet describing the past week's weather, rainfall as a vermilion band, wind as misregistration, sunlight as yellow.
+Every Sunday for a year, the studio printed one sheet describing the past week’s weather — rainfall as a vermilion band, wind as misregistration, sunlight as yellow.
 
 Fifty-two sheets became a boxed set and a small exhibition. It remains the project we point to when people ask how we think about systems: simple rules, honest inputs, results we could not have drawn by hand.

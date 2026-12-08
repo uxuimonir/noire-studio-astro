@@ -328,11 +328,17 @@ html.js body {
 .rich {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 0;
   color: var(--text-ink);
 }
 .rich > * {
   margin: 0;
+}
+.rich > p {
+  margin-top: 26px;
+}
+.rich > :first-child {
+  margin-top: 0;
 }
 .rich p,
 .rich li {
@@ -358,7 +364,7 @@ html.js body {
   line-height: 1.1;
   letter-spacing: -0.035em;
   text-wrap: balance;
-  margin-top: 16px;
+  margin-top: 40px;
 }
 .rich h3 {
   font-family: var(--font-display);
@@ -369,6 +375,7 @@ html.js body {
   letter-spacing: -0.035em;
 }
 .rich blockquote {
+  margin-top: 20px;
   padding-left: 20px;
   border-left: 1px solid var(--line-soft);
 }
@@ -377,6 +384,7 @@ html.js body {
   font-style: italic;
   font-size: 16px;
   line-height: 1.8;
+  letter-spacing: normal;
   color: var(--text-gray-light);
 }
 .rich a {
@@ -386,8 +394,8 @@ html.js body {
 .rich figure {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 16px 0;
+  gap: 26px;
+  margin: 0;
 }
 .rich img {
   width: 100%;
@@ -396,13 +404,15 @@ html.js body {
 }
 .rich figcaption {
   font-family: var(--font-ui);
-  font-size: 13px;
-  line-height: 1.45;
-  letter-spacing: 0.01em;
-  color: var(--text-muted);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--text-ink);
 }
 @media (min-width: 768px) and (max-width: 1439.98px) {
   .rich p,
+  .rich figcaption,
   .rich li {
     font-size: 19px;
   }
@@ -421,6 +431,7 @@ html.js body {
 }
 @media (max-width: 767.98px) {
   .rich p,
+  .rich figcaption,
   .rich li {
     font-size: 17px;
   }

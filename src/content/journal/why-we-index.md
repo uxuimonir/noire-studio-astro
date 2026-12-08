@@ -17,6 +17,8 @@ seoTitle: "Why we index everything | Noiré Journal"
 seoDescription: "A list is the most underrated layout on the web. Notes on building archives people can actually use."
 ---
 
+<p></p>
+
 Grids are good for browsing. Lists are good for finding. Most portfolio sites only offer the first, which is why so many of them are pleasant to scroll and impossible to use.
 
 Every archive we design now starts as a plain text index: title, year, discipline, place. If it works as a list, images can be added on top. If it does not, no amount of imagery will save it.
